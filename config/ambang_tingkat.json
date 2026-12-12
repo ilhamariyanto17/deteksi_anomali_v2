@@ -1,0 +1,242 @@
+{
+  "versi": "usulan-tasik-2026-11-11",
+  "status": "usulan",
+  "berlaku_untuk": "sampel validasi Kantah Kota Tasikmalaya, batch KTH-20261029-001",
+  "crs_hitung": "EPSG:23835",
+  "catatan": "Ambang ini belum merupakan ketentuan ATR/BPN. Setelah disepakati, ubah nilai di berkas konfigurasi ini; jangan hard-code di komponen React. Field sumber_ambang bernilai sumber bila merujuk naskah peraturan yang sudah dibuka, atau usulan bila diturunkan dari sebaran data atau permintaan operasional.",
+  "luar_adm": {
+    "diklasifikasi": false,
+    "keterangan_standar": "Lakukan penyesuaian dengan batas administrasi termutakhir"
+  },
+  "aturan_prioritas_antrian": {
+    "urut_default": "berat, sedang, ringan, tertahan, tidak terhitung, tidak diklasifikasi",
+    "jangan_utamakan_otomatis": [
+      {
+        "jenis": "luas_tidak_wajar",
+        "tingkat_rinci": "berat_kecil",
+        "syarat": "keputusan belum terkonfirmasi dan belum ragu",
+        "alasan": "Pada sampel Tasik, 80 dari 91 klaim kecil ekstrem dinilai bukan anomali. Kelas ukuran bukan prioritas perbaikan otomatis."
+      },
+      {
+        "jenis": "potong_tahu",
+        "tingkat": "ringan",
+        "syarat": "keputusan belum terkonfirmasi dan belum ragu",
+        "alasan": "Kavling permukiman (termasuk pola 66 m² dengan 5 vertex) menurut notulensi 30 Oktober 2026 bukan anomali potong tahu."
+      }
+    ]
+  },
+  "jenis": {
+    "overlap": {
+      "nama_metrik": ["persen_overlap", "luas_overlap_m2"],
+      "satuan": ["%", "m2"],
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "syarat": "persen_overlap > 50 atau luas_overlap_m2 >= 100",
+          "parameter": [
+            {"kunci": "persen_overlap_berat", "nilai": 50, "operator": ">", "sumber_ambang": "usulan", "dasar": "Permintaan operasional (bukan angka peraturan). Juknis PTSL 2023 hanya mewajibkan overlap tercatat; UN-GGIM Europe Rec. 6 menolak overlap tanpa ambang 50%."},
+            {"kunci": "luas_overlap_berat_m2", "nilai": 100, "operator": ">=", "sumber_ambang": "usulan", "dasar": "Usulan dari sebaran Tasikmalaya."}
+          ]
+        },
+        {
+          "tingkat": "ringan",
+          "syarat": "persen_overlap <= 5 dan luas_overlap_m2 < 10",
+          "parameter": [
+            {"kunci": "persen_overlap_ringan", "nilai": 5, "operator": "<=", "sumber_ambang": "usulan", "dasar": "Analogi toleransi validasi 5% pada Juknis PULDASIK; bukan aturan keparahan overlap."},
+            {"kunci": "luas_overlap_ringan_m2", "nilai": 10, "operator": "<", "sumber_ambang": "usulan", "dasar": "Usulan sliver."}
+          ]
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "tidak memenuhi berat dan tidak memenuhi ringan",
+          "parameter": [],
+          "sumber_ambang": "usulan"
+        }
+      ]
+    },
+    "gap": {
+      "nama_metrik": ["lebar_gap_m", "luas_gap_m2"],
+      "satuan": ["m", "m2"],
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "syarat": "lebar_gap_m > 5 atau luas_gap_m2 >= 100",
+          "parameter": [
+            {"kunci": "lebar_gap_berat_m", "nilai": 5, "operator": ">", "sumber_ambang": "usulan", "dasar": "Usulan, sejajar ambang shift berat."},
+            {"kunci": "luas_gap_berat_m2", "nilai": 100, "operator": ">=", "sumber_ambang": "usulan", "dasar": "Usulan, sejajar luas overlap berat."}
+          ]
+        },
+        {
+          "tingkat": "ringan",
+          "syarat": "lebar_gap_m <= 0.5 dan luas_gap_m2 < 10",
+          "parameter": [
+            {"kunci": "lebar_gap_ringan_m", "nilai": 0.5, "operator": "<=", "sumber_ambang": "sumber", "dasar": "Ketelitian horisontal peta foto CE90 ≤ 0,5 m, Juknis PTSL 2023. Dipakai sebagai batas masih dalam ketelitian, bukan sebagai aturan gap yang tertulis di juknis."},
+            {"kunci": "luas_gap_ringan_m2", "nilai": 10, "operator": "<", "sumber_ambang": "usulan", "dasar": "Usulan sliver."}
+          ]
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "tidak memenuhi berat dan tidak memenuhi ringan",
+          "parameter": [],
+          "sumber_ambang": "usulan"
+        }
+      ]
+    },
+    "luas_su": {
+      "nama_metrik": ["rasio_selisih_per_T", "selisih_persen"],
+      "satuan": ["x T", "%"],
+      "rumus": "|luaspeta_m2 - luastertul_m2| / T, dengan T = 0.5 * sqrt(L) dan L = rata-rata kedua luas",
+      "catatan_rumus": "T = ½√L adalah kutipan sekunder atas Juknis PMNA/KBPN 3/1997; naskah resmi 1997 belum dibuka. Nilai L yang dipakai (SU, peta, atau rata-rata) belum dikunci.",
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "syarat": "rasio_selisih_per_T > 5 atau selisih_persen >= 50",
+          "parameter": [
+            {"kunci": "rasio_berat_T", "nilai": 5, "operator": ">", "sumber_ambang": "usulan"},
+            {"kunci": "selisih_persen_berat", "nilai": 50, "operator": ">=", "sumber_ambang": "usulan"}
+          ]
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "2 < rasio_selisih_per_T <= 5",
+          "parameter": [
+            {"kunci": "rasio_sedang_T", "nilai": 2, "operator": ">", "sumber_ambang": "usulan"}
+          ]
+        },
+        {
+          "tingkat": "ringan",
+          "syarat": "rasio_selisih_per_T <= 2",
+          "parameter": [
+            {"kunci": "rasio_ringan_T", "nilai": 2, "operator": "<=", "sumber_ambang": "usulan"}
+          ]
+        }
+      ]
+    },
+    "luas_tidak_wajar": {
+      "nama_metrik": ["luaspeta_m2"],
+      "satuan": ["m2"],
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "tingkat_rinci": "berat_kecil",
+          "syarat": "luaspeta_m2 < 10",
+          "parameter": [
+            {"kunci": "luas_kecil_ekstrem_m2", "nilai": 10, "operator": "<", "sumber_ambang": "usulan", "dasar": "Usulan data (median sampel LTW Tasik = 3 m²). Jauh di bawah 60 m² pada Kepmen PUPR 689/KPTS/M/2023 (luas tanah rumah umum tapak; bukan syarat kadaster umum; JDIH PKP mencatat keputusan ini sudah tidak berlaku)."}
+          ]
+        },
+        {
+          "tingkat": "berat",
+          "tingkat_rinci": "berat_besar",
+          "syarat": "luaspeta_m2 >= 5000",
+          "parameter": [
+            {"kunci": "luas_besar_ekstrem_m2", "nilai": 5000, "operator": ">=", "sumber_ambang": "usulan", "dasar": "Usulan data, bukan 200 m² sebagai maksimum legal."}
+          ]
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "(10 <= luaspeta_m2 < 60) atau (1000 <= luaspeta_m2 < 5000)",
+          "parameter": [
+            {"kunci": "luas_sedang_bawah_m2", "nilai": 60, "operator": "<", "sumber_ambang": "usulan", "dasar": "60 m² merujuk paling rendah luas tanah rumah umum tapak (Kepmen 689/2023), dipakai sebagai analogi, bukan syarat pendaftaran."},
+            {"kunci": "luas_sedang_atas_m2", "nilai": 1000, "operator": ">=", "sumber_ambang": "usulan"}
+          ]
+        },
+        {
+          "tingkat": "ringan",
+          "tingkat_rinci": "ringan_perlu_konteks",
+          "syarat": "60 <= luaspeta_m2 < 1000",
+          "parameter": [],
+          "sumber_ambang": "usulan",
+          "dasar": "Masih wajar untuk banyak penggunaan; perlu konteks tutupan/penggunaan."
+        }
+      ]
+    },
+    "shift": {
+      "nama_metrik": ["jarak_geser_proksi_m"],
+      "satuan": ["m"],
+      "catatan_metrik": "Proksi terhadap tetangga, bukan vektor geser ke ortofoto atau batas AI. Jika satu blok bergeser bersama-sama, proksi mendekati 0 m.",
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "syarat": "jarak_geser_proksi_m > 5",
+          "parameter": [
+            {"kunci": "geser_berat_m", "nilai": 5, "operator": ">", "sumber_ambang": "usulan", "dasar": "Usulan operasional. Juknis PTSL 2023 menyebut bidang yang lokalisir di sungai/laut/gunung tanpa angka jarak."}
+          ]
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "0.5 < jarak_geser_proksi_m <= 5",
+          "parameter": [],
+          "sumber_ambang": "usulan"
+        },
+        {
+          "tingkat": "ringan",
+          "syarat": "jarak_geser_proksi_m <= 0.5",
+          "parameter": [
+            {"kunci": "geser_ringan_m", "nilai": 0.5, "operator": "<=", "sumber_ambang": "sumber", "dasar": "CE90 ≤ 0,5 m, Juknis PTSL 2023, dipakai sebagai batas ringan."}
+          ]
+        }
+      ]
+    },
+    "non_bidang": {
+      "nama_metrik": ["luas_geom_m2", "penggunaan"],
+      "satuan": ["m2", null],
+      "catatan_metrik": "PENGGUNAAN adalah atribut kadaster, bukan tutupan lahan hasil klasifikasi ortofoto. Pada sampel Tasik terisi 60 dari 131 klaim.",
+      "penggunaan_non_permukiman": ["sawah", "hutan", "perairan", "unsur geografis", "tanah non-urban"],
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "syarat": "luas_geom_m2 >= 1000 atau penggunaan termasuk non-permukiman",
+          "parameter": [
+            {"kunci": "luas_berat_m2", "nilai": 1000, "operator": ">=", "sumber_ambang": "usulan"}
+          ],
+          "sumber_ambang_penggunaan": "usulan",
+          "dasar_penggunaan": "Proxy notulensi 30 Oktober 2026 dan contoh Juknis (sungai, laut, gunung)."
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "10 <= luas_geom_m2 < 1000 dan penggunaan tidak masuk kategori berat",
+          "parameter": [],
+          "sumber_ambang": "usulan"
+        },
+        {
+          "tingkat": "ringan",
+          "syarat": "luas_geom_m2 < 10",
+          "parameter": [
+            {"kunci": "luas_ringan_m2", "nilai": 10, "operator": "<", "sumber_ambang": "usulan", "dasar": "Usulan sliver."}
+          ]
+        }
+      ]
+    },
+    "potong_tahu": {
+      "nama_metrik": ["penggunaan", "luas_geom_m2", "jumlah_vertex"],
+      "satuan": [null, "m2", "vertex"],
+      "penggunaan_non_permukiman": ["sawah", "hutan", "perairan", "kebun", "unsur geografis", "tanah non-urban"],
+      "penggunaan_permukiman": ["tanah perumahan", "tanah perkampungan", "rumah tinggal"],
+      "pola_kavling": {"luas_m2": 66, "vertex": 5, "toleransi_luas_m2": 0.5},
+      "aturan": [
+        {
+          "tingkat": "berat",
+          "syarat": "penggunaan termasuk non-permukiman",
+          "parameter": [],
+          "sumber_ambang": "usulan",
+          "dasar": "Kebalikan kaidah notulensi (pada permukiman bukan anomali) plus contoh Juknis tentang bidang seragam yang tidak sesuai kondisi nyata."
+        },
+        {
+          "tingkat": "ringan",
+          "syarat": "penggunaan permukiman/perkampungan, atau pola luas sekitar 66 m² dan 5 vertex",
+          "parameter": [
+            {"kunci": "luas_kavling_m2", "nilai": 66, "sumber_ambang": "usulan", "dasar": "Pola kavling pada sampel Tasik."},
+            {"kunci": "vertex_kavling", "nilai": 5, "sumber_ambang": "usulan"}
+          ]
+        },
+        {
+          "tingkat": "sedang",
+          "syarat": "penggunaan kosong, atau luas >= 200 m² tanpa indikasi kavling",
+          "parameter": [
+            {"kunci": "luas_sedang_m2", "nilai": 200, "operator": ">=", "sumber_ambang": "usulan", "dasar": "Perlu cek tutupan lahan."}
+          ]
+        }
+      ]
+    }
+  }
+}

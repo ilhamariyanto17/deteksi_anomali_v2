@@ -1,0 +1,35 @@
+kode_bps,provinsi_kode_existing,nama
+11,AC,Aceh
+12,SU,Sumatera Utara
+13,SB,Sumatera Barat
+14,RI,Riau
+15,JA,Jambi
+16,SS,Sumatera Selatan
+17,BE,Bengkulu
+18,LA,Lampung
+19,BB,Kepulauan Bangka Belitung
+21,KR,Kepulauan Riau
+31,JK,Dki Jakarta
+32,JB,Jawa Barat
+33,JT,Jawa Tengah
+34,YO,Di Yogyakarta
+35,JI,Jawa Timur
+36,BT,Banten
+51,BA,Bali
+52,NB,Nusa Tenggara Barat
+53,NT,Nusa Tenggara Timur
+61,KB,Kalimantan Barat
+62,KT,Kalimantan Tengah
+63,KS,Kalimantan Selatan
+64,KI,Kalimantan Timur
+65,KU,Kalimantan Utara
+71,SA,Sulawesi Utara
+72,ST,Sulawesi Tengah
+73,SN,Sulawesi Selatan
+74,SG,Sulawesi Tenggara
+75,GO,Gorontalo
+76,SR,Sulawesi Barat
+81,MA,Maluku
+82,MU,Maluku Utara
+91,PB,Papua Barat
+94,PA,Papua

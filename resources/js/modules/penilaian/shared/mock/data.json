@@ -1,0 +1,5072 @@
+{
+ "antrian": [
+  {
+   "id": "K-1000",
+   "nib": "10.27.01.02.01027",
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "desa": "Cibeber",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "validator_tasik",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1001",
+   "nib": "10.27.01.02.01027",
+   "jenis": "luas_su",
+   "jenis_label": "Luas Tidak Sesuai SU",
+   "desa": "Cibeber",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_02",
+   "status": "terkonfirmasi",
+   "durasi_detik": 94
+  },
+  {
+   "id": "K-1002",
+   "nib": "10.27.01.02.01031",
+   "jenis": "overlap_gap",
+   "jenis_label": "Overlap/Gap",
+   "desa": "Setiaratu",
+   "ada_su": false,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_03",
+   "status": "bukan",
+   "durasi_detik": 61
+  },
+  {
+   "id": "K-1003",
+   "nib": "10.27.01.02.00488",
+   "jenis": "non_bidang",
+   "jenis_label": "Non Bidang",
+   "desa": "Setianagara",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "validator_tasik",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1004",
+   "nib": "10.27.01.02.01102",
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "desa": "Cibeber",
+   "ada_su": false,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_02",
+   "status": "terkonfirmasi",
+   "durasi_detik": 132
+  },
+  {
+   "id": "K-1005",
+   "nib": "10.27.01.02.01102",
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "desa": "Cibeber",
+   "ada_su": false,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_03",
+   "status": "ragu_lapangan",
+   "durasi_detik": 208
+  },
+  {
+   "id": "K-1006",
+   "nib": "10.27.01.02.00913",
+   "jenis": "luas_su",
+   "jenis_label": "Luas Tidak Sesuai SU",
+   "desa": "Setiaratu",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "validator_tasik",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1007",
+   "nib": "10.27.01.02.00913",
+   "jenis": "luas_tidak_wajar",
+   "jenis_label": "Luas Tidak Wajar",
+   "desa": "Setiaratu",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_02",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1008",
+   "nib": "10.27.01.02.01245",
+   "jenis": "overlap_gap",
+   "jenis_label": "Overlap/Gap",
+   "desa": "Setianagara",
+   "ada_su": false,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_03",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1009",
+   "nib": "10.27.01.02.01245",
+   "jenis": "potong_tahu",
+   "jenis_label": "Bentuk Seragam/Potong Tahu",
+   "desa": "Setianagara",
+   "ada_su": false,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "validator_tasik",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1010",
+   "nib": "10.27.01.02.01027",
+   "jenis": "overlap_gap",
+   "jenis_label": "Overlap/Gap",
+   "desa": "Cibeber",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_02",
+   "status": null,
+   "durasi_detik": null
+  },
+  {
+   "id": "K-1011",
+   "nib": "10.27.01.02.00488",
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "desa": "Setianagara",
+   "ada_su": true,
+   "kantah": "Kota Tasikmalaya",
+   "penilai": "penilai_tasik_03",
+   "status": null,
+   "durasi_detik": null
+  }
+ ],
+ "klaim": {
+  "K-1000": {
+   "id": "K-1000",
+   "nib": "10.27.01.02.01027",
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "lokasi": {
+    "desa": "Cibeber",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "pergeseran_m": 7.8,
+    "rotasi_derajat": 2.1,
+    "faktor_skala": 1.03
+   },
+   "su_url": "https://contoh.atrbpn.go.id/su/0412-2018.jpg",
+   "klaim_lain": [
+    "Luas Tidak Sesuai SU",
+    "Overlap/Gap"
+   ]
+  },
+  "K-1001": {
+   "id": "K-1001",
+   "nib": "10.27.01.02.01027",
+   "jenis": "luas_su",
+   "jenis_label": "Luas Tidak Sesuai SU",
+   "lokasi": {
+    "desa": "Cibeber",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "luastertul_m2": 1150,
+    "luaspeta_m2": 1322,
+    "selisih_m2": 172,
+    "selisih_persen": 15.0
+   },
+   "su_url": "https://contoh.atrbpn.go.id/su/0412-2018.jpg",
+   "klaim_lain": [
+    "Bidang Tidak Tepat/Shift",
+    "Overlap/Gap"
+   ]
+  },
+  "K-1002": {
+   "id": "K-1002",
+   "nib": "10.27.01.02.01031",
+   "jenis": "overlap_gap",
+   "jenis_label": "Overlap/Gap",
+   "lokasi": {
+    "desa": "Setiaratu",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "luas_overlap_m2": 148,
+    "nib_bertampalan": "10.27.01.02.01031"
+   },
+   "su_url": null,
+   "klaim_lain": []
+  },
+  "K-1003": {
+   "id": "K-1003",
+   "nib": "10.27.01.02.00488",
+   "jenis": "non_bidang",
+   "jenis_label": "Non Bidang",
+   "lokasi": {
+    "desa": "Setianagara",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "tutupan": "Badan sungai",
+    "porsi_persen": 63
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Bidang Tidak Tepat/Shift"
+   ]
+  },
+  "K-1004": {
+   "id": "K-1004",
+   "nib": "10.27.01.02.01102",
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "lokasi": {
+    "desa": "Cibeber",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "batas_dilampaui": "Cibeber -> Setiaratu",
+    "luas_di_luar_m2": 212
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Bidang Tidak Tepat/Shift"
+   ]
+  },
+  "K-1005": {
+   "id": "K-1005",
+   "nib": "10.27.01.02.01102",
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "lokasi": {
+    "desa": "Cibeber",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "pergeseran_m": 7.8,
+    "rotasi_derajat": 2.1,
+    "faktor_skala": 1.03
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Di Luar ADM"
+   ]
+  },
+  "K-1006": {
+   "id": "K-1006",
+   "nib": "10.27.01.02.00913",
+   "jenis": "luas_su",
+   "jenis_label": "Luas Tidak Sesuai SU",
+   "lokasi": {
+    "desa": "Setiaratu",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "luastertul_m2": 1150,
+    "luaspeta_m2": 1322,
+    "selisih_m2": 172,
+    "selisih_persen": 15.0
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Luas Tidak Wajar"
+   ]
+  },
+  "K-1007": {
+   "id": "K-1007",
+   "nib": "10.27.01.02.00913",
+   "jenis": "luas_tidak_wajar",
+   "jenis_label": "Luas Tidak Wajar",
+   "lokasi": {
+    "desa": "Setiaratu",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "luaspeta_m2": 18.4,
+    "median_sekitar_m2": 310
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Luas Tidak Sesuai SU"
+   ]
+  },
+  "K-1008": {
+   "id": "K-1008",
+   "nib": "10.27.01.02.01245",
+   "jenis": "overlap_gap",
+   "jenis_label": "Overlap/Gap",
+   "lokasi": {
+    "desa": "Setianagara",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "luas_overlap_m2": 148,
+    "nib_bertampalan": "10.27.01.02.01031"
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Bentuk Seragam/Potong Tahu"
+   ]
+  },
+  "K-1009": {
+   "id": "K-1009",
+   "nib": "10.27.01.02.01245",
+   "jenis": "potong_tahu",
+   "jenis_label": "Bentuk Seragam/Potong Tahu",
+   "lokasi": {
+    "desa": "Setianagara",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "jumlah_bidang_seragam": 4,
+    "lebar_m": 9.0
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Overlap/Gap"
+   ]
+  },
+  "K-1010": {
+   "id": "K-1010",
+   "nib": "10.27.01.02.01027",
+   "jenis": "overlap_gap",
+   "jenis_label": "Overlap/Gap",
+   "lokasi": {
+    "desa": "Cibeber",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "luas_overlap_m2": 148,
+    "nib_bertampalan": "10.27.01.02.01031"
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Bidang Tidak Tepat/Shift",
+    "Luas Tidak Sesuai SU"
+   ]
+  },
+  "K-1011": {
+   "id": "K-1011",
+   "nib": "10.27.01.02.00488",
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "lokasi": {
+    "desa": "Setianagara",
+    "kecamatan": "Cihideung",
+    "kabkota": "Kota Tasikmalaya"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.5201,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.901
+      ],
+      [
+       107.52046,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.9013599999999995
+      ],
+      [
+       107.5201,
+       -6.901
+      ]
+     ]
+    ]
+   },
+   "tetangga": {
+    "type": "FeatureCollection",
+    "features": [
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9006
+         ],
+         [
+          107.52006,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9009599999999995
+         ],
+         [
+          107.5197,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9006
+         ],
+         [
+          107.52046,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9009599999999995
+         ],
+         [
+          107.5201,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9006
+         ],
+         [
+          107.52086000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9009599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9006
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5197,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.901
+         ],
+         [
+          107.52006,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.9013599999999995
+         ],
+         [
+          107.5197,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.52050000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.901
+         ],
+         [
+          107.52086000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.9013599999999995
+         ],
+         [
+          107.52050000000001,
+          -6.901
+         ]
+        ]
+       ]
+      }
+     },
+     {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          107.5201,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9014
+         ],
+         [
+          107.52046,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9017599999999995
+         ],
+         [
+          107.5201,
+          -6.9014
+         ]
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "indikasi_ai": {
+    "type": "Feature",
+    "properties": {},
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        107.52008000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90098
+       ],
+       [
+        107.52050000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90138
+       ],
+       [
+        107.52008000000001,
+        -6.90098
+       ]
+      ]
+     ]
+    }
+   },
+   "evidence": {
+    "pergeseran_m": 7.8,
+    "rotasi_derajat": 2.1,
+    "faktor_skala": 1.03
+   },
+   "su_url": null,
+   "klaim_lain": [
+    "Non Bidang"
+   ]
+  }
+ },
+ "rekap": {
+  "per_jenis": [
+   {
+    "jenis": "overlap_gap",
+    "jenis_label": "Overlap/Gap",
+    "dinilai": 82,
+    "terkonfirmasi": 58,
+    "bukan": 14,
+    "ragu_dokumen": 6,
+    "ragu_lapangan": 4,
+    "kappa": 0.68,
+    "n_ganda": 36,
+    "kontrol_n": 12,
+    "kontrol_anomali": 1
+   },
+   {
+    "jenis": "non_bidang",
+    "jenis_label": "Non Bidang",
+    "dinilai": 26,
+    "terkonfirmasi": 12,
+    "bukan": 9,
+    "ragu_dokumen": 2,
+    "ragu_lapangan": 3,
+    "kappa": 0.6,
+    "n_ganda": 10,
+    "kontrol_n": 4,
+    "kontrol_anomali": 0
+   },
+   {
+    "jenis": "luar_adm",
+    "jenis_label": "Di Luar ADM",
+    "dinilai": 40,
+    "terkonfirmasi": 30,
+    "bukan": 6,
+    "ragu_dokumen": 3,
+    "ragu_lapangan": 1,
+    "kappa": 0.72,
+    "n_ganda": 18,
+    "kontrol_n": 6,
+    "kontrol_anomali": 0
+   },
+   {
+    "jenis": "shift",
+    "jenis_label": "Bidang Tidak Tepat/Shift",
+    "dinilai": 105,
+    "terkonfirmasi": 61,
+    "bukan": 25,
+    "ragu_dokumen": 9,
+    "ragu_lapangan": 10,
+    "kappa": 0.54,
+    "n_ganda": 40,
+    "kontrol_n": 15,
+    "kontrol_anomali": 2
+   },
+   {
+    "jenis": "luas_su",
+    "jenis_label": "Luas Tidak Sesuai SU",
+    "dinilai": 60,
+    "terkonfirmasi": 34,
+    "bukan": 12,
+    "ragu_dokumen": 12,
+    "ragu_lapangan": 2,
+    "kappa": 0.62,
+    "n_ganda": 23,
+    "kontrol_n": 10,
+    "kontrol_anomali": 1
+   },
+   {
+    "jenis": "potong_tahu",
+    "jenis_label": "Bentuk Seragam/Potong Tahu",
+    "dinilai": 35,
+    "terkonfirmasi": 16,
+    "bukan": 12,
+    "ragu_dokumen": 2,
+    "ragu_lapangan": 5,
+    "kappa": 0.44,
+    "n_ganda": 18,
+    "kontrol_n": 6,
+    "kontrol_anomali": 1
+   },
+   {
+    "jenis": "luas_tidak_wajar",
+    "jenis_label": "Luas Tidak Wajar",
+    "dinilai": 21,
+    "terkonfirmasi": 9,
+    "bukan": 7,
+    "ragu_dokumen": 3,
+    "ragu_lapangan": 2,
+    "kappa": 0.4,
+    "n_ganda": 10,
+    "kontrol_n": 4,
+    "kontrol_anomali": 0
+   }
+  ],
+  "catatan": "Data contoh (dummy)"
+ },
+ "sampling": {
+  "kantah": {
+   "seed": 20261022,
+   "target_default": 100,
+   "proporsi_kontrol": 0.1,
+   "proporsi_ganda": 0.15,
+   "kantah": [
+    "Kota Tasikmalaya",
+    "Kab. Bekasi",
+    "Kantah 3"
+   ],
+   "jenis": [
+    {
+     "jenis": "overlap_gap",
+     "jenis_label": "Overlap/Gap",
+     "populasi": 412
+    },
+    {
+     "jenis": "non_bidang",
+     "jenis_label": "Non Bidang",
+     "populasi": 96
+    },
+    {
+     "jenis": "luar_adm",
+     "jenis_label": "Di Luar ADM",
+     "populasi": 188
+    },
+    {
+     "jenis": "shift",
+     "jenis_label": "Bidang Tidak Tepat/Shift",
+     "populasi": 655
+    },
+    {
+     "jenis": "luas_su",
+     "jenis_label": "Luas Tidak Sesuai SU",
+     "populasi": 530
+    },
+    {
+     "jenis": "potong_tahu",
+     "jenis_label": "Bentuk Seragam/Potong Tahu",
+     "populasi": 241
+    },
+    {
+     "jenis": "luas_tidak_wajar",
+     "jenis_label": "Luas Tidak Wajar",
+     "populasi": 118
+    }
+   ]
+  },
+  "lapangan": {
+   "seed": 20261022,
+   "jumlah_kontrol": 10,
+   "impor_kantah_tersedia": 11,
+   "jenis": [
+    {
+     "jenis": "shift",
+     "jenis_label": "Bidang Tidak Tepat/Shift",
+     "diperiksa": "Posisi & pergeseran bidang (GNSS)",
+     "populasi": 655,
+     "target": 35
+    },
+    {
+     "jenis": "luar_adm",
+     "jenis_label": "Di Luar ADM",
+     "diperiksa": "Letak bidang terhadap batas desa/kel.",
+     "populasi": 188,
+     "target": 35
+    }
+   ],
+   "klaster": [
+    {
+     "desa": "Cibeber",
+     "shift": 4,
+     "luar_adm": 9,
+     "kontrol": 3
+    },
+    {
+     "desa": "Setiaratu",
+     "shift": 12,
+     "luar_adm": 9,
+     "kontrol": 3
+    },
+    {
+     "desa": "Setianagara",
+     "shift": 10,
+     "luar_adm": 9,
+     "kontrol": 0
+    },
+    {
+     "desa": "Cikalang",
+     "shift": 9,
+     "luar_adm": 8,
+     "kontrol": 4
+    }
+   ]
+  }
+ },
+ "titik": [
+  {
+   "id": "T-001",
+   "nib": "10.27.01.04.01912",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.906958,
+   "lon": 107.524128,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 485,
+   "pergeseran": {
+    "dx": 1.05,
+    "dy": 4.52
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-002",
+   "nib": "10.27.01.03.01462",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.902863,
+   "lon": 107.514793,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1358,
+   "pergeseran": {
+    "dx": -3.57,
+    "dy": -0.26
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-003",
+   "nib": "10.27.01.03.01829",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.895741,
+   "lon": 107.514637,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 959,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": false
+  },
+  {
+   "id": "T-004",
+   "nib": "10.27.01.03.01595",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.901241,
+   "lon": 107.514396,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1075,
+   "pergeseran": {
+    "dx": -2.12,
+    "dy": 3.33
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-005",
+   "nib": "10.27.01.03.01042",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.898549,
+   "lon": 107.523527,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 922,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-006",
+   "nib": "10.27.01.03.00673",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.89833,
+   "lon": 107.526161,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "tidak_pasti",
+   "durasi_detik": 1136,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-007",
+   "nib": "10.27.01.03.01236",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.897488,
+   "lon": 107.519174,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1006,
+   "pergeseran": {
+    "dx": -4.9,
+    "dy": 2.99
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-008",
+   "nib": "10.27.01.03.01155",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.903797,
+   "lon": 107.51633,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 662,
+   "pergeseran": {
+    "dx": 1.43,
+    "dy": 1.02
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-009",
+   "nib": "10.27.01.01.01517",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.900304,
+   "lon": 107.523625,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 519,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-010",
+   "nib": "10.27.01.02.01729",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.898306,
+   "lon": 107.527471,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1334,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-011",
+   "nib": "10.27.01.04.00411",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.901525,
+   "lon": 107.528078,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "bukan",
+   "durasi_detik": 1183,
+   "pergeseran": {
+    "dx": -0.14,
+    "dy": -0.34
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-012",
+   "nib": "10.27.01.01.00282",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.905082,
+   "lon": 107.518915,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1102,
+   "pergeseran": {
+    "dx": -1.47,
+    "dy": -2.79
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-013",
+   "nib": "10.27.01.01.01343",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.899062,
+   "lon": 107.514364,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 800,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-014",
+   "nib": "10.27.01.03.01042",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.906548,
+   "lon": 107.522704,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "tidak_pasti",
+   "durasi_detik": 1216,
+   "pergeseran": {
+    "dx": -0.09,
+    "dy": -0.11
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-015",
+   "nib": "10.27.01.02.01647",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.904877,
+   "lon": 107.519847,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 704,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-016",
+   "nib": "10.27.01.01.01068",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.904451,
+   "lon": 107.525333,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 580,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-017",
+   "nib": "10.27.01.02.00857",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.905052,
+   "lon": 107.52457,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 892,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-018",
+   "nib": "10.27.01.03.01762",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.906686,
+   "lon": 107.515552,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1101,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-019",
+   "nib": "10.27.01.04.00684",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.897836,
+   "lon": 107.524599,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "bukan",
+   "durasi_detik": 1009,
+   "pergeseran": {
+    "dx": 0.06,
+    "dy": 0.06
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-020",
+   "nib": "10.27.01.04.01321",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.904615,
+   "lon": 107.516152,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 918,
+   "pergeseran": {
+    "dx": 2.53,
+    "dy": -1.27
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-021",
+   "nib": "10.27.01.02.01670",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.906461,
+   "lon": 107.5213,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 878,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-022",
+   "nib": "10.27.01.01.01818",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.906206,
+   "lon": 107.526984,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 1439,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": false
+  },
+  {
+   "id": "T-023",
+   "nib": "10.27.01.04.01452",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.900667,
+   "lon": 107.518571,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "bukan",
+   "durasi_detik": 1231,
+   "pergeseran": {
+    "dx": -0.11,
+    "dy": -0.29
+   },
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-024",
+   "nib": "10.27.01.03.01421",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.900337,
+   "lon": 107.519089,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 737,
+   "pergeseran": {
+    "dx": -0.62,
+    "dy": -5.07
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-025",
+   "nib": "10.27.01.01.00594",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.903631,
+   "lon": 107.518187,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "tidak_pasti",
+   "durasi_detik": 536,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-026",
+   "nib": "10.27.01.03.01360",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.905439,
+   "lon": 107.527282,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1152,
+   "pergeseran": {
+    "dx": 0.98,
+    "dy": 0.89
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-027",
+   "nib": "10.27.01.02.00751",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.902643,
+   "lon": 107.52543,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 795,
+   "pergeseran": {
+    "dx": -2.3,
+    "dy": 2.3
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-028",
+   "nib": "10.27.01.02.01500",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.897111,
+   "lon": 107.522438,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 512,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-029",
+   "nib": "10.27.01.04.00814",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.899039,
+   "lon": 107.51602,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 841,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-030",
+   "nib": "10.27.01.02.00291",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.900456,
+   "lon": 107.522573,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 736,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": false
+  },
+  {
+   "id": "T-031",
+   "nib": "10.27.01.03.01643",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.901377,
+   "lon": 107.518281,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 603,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-032",
+   "nib": "10.27.01.03.00109",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.902086,
+   "lon": 107.523595,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 602,
+   "pergeseran": {
+    "dx": -1.94,
+    "dy": -5.23
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-033",
+   "nib": "10.27.01.04.01175",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.900765,
+   "lon": 107.527996,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "tidak_pasti",
+   "durasi_detik": 755,
+   "pergeseran": {
+    "dx": 0.01,
+    "dy": 0.01
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-034",
+   "nib": "10.27.01.02.01746",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.903964,
+   "lon": 107.51783,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 628,
+   "pergeseran": {
+    "dx": 0.55,
+    "dy": 1.36
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-035",
+   "nib": "10.27.01.02.01612",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.907107,
+   "lon": 107.515703,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1051,
+   "pergeseran": {
+    "dx": 1.31,
+    "dy": -1.56
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-036",
+   "nib": "10.27.01.03.00713",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.905247,
+   "lon": 107.519158,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 521,
+   "pergeseran": null,
+   "letak_adm": "melintasi",
+   "_kontrol": false
+  },
+  {
+   "id": "T-037",
+   "nib": "10.27.01.01.00202",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.906069,
+   "lon": 107.516265,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 820,
+   "pergeseran": {
+    "dx": -3.45,
+    "dy": 3.61
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-038",
+   "nib": "10.27.01.03.00847",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.904341,
+   "lon": 107.518995,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 1159,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": false
+  },
+  {
+   "id": "T-039",
+   "nib": "10.27.01.01.01343",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.8978,
+   "lon": 107.52649,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 517,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-040",
+   "nib": "10.27.01.01.00549",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.90252,
+   "lon": 107.515065,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1278,
+   "pergeseran": {
+    "dx": -0.45,
+    "dy": -5.01
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-041",
+   "nib": "10.27.01.02.00945",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.896761,
+   "lon": 107.524679,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1234,
+   "pergeseran": {
+    "dx": 0.24,
+    "dy": -1.01
+   },
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-042",
+   "nib": "10.27.01.01.01408",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.905266,
+   "lon": 107.527016,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "bukan",
+   "durasi_detik": 803,
+   "pergeseran": {
+    "dx": 0.19,
+    "dy": -0.32
+   },
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-043",
+   "nib": "10.27.01.02.01347",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.899905,
+   "lon": 107.52803,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 773,
+   "pergeseran": {
+    "dx": 1.62,
+    "dy": -4.67
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-044",
+   "nib": "10.27.01.04.01651",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.904228,
+   "lon": 107.514779,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 652,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": true
+  },
+  {
+   "id": "T-045",
+   "nib": "10.27.01.01.01974",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.898572,
+   "lon": 107.526866,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "bukan",
+   "durasi_detik": 1276,
+   "pergeseran": {
+    "dx": 0.29,
+    "dy": 0.19
+   },
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-046",
+   "nib": "10.27.01.02.01930",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.906785,
+   "lon": 107.514535,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 602,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": false
+  },
+  {
+   "id": "T-047",
+   "nib": "10.27.01.03.01759",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.902846,
+   "lon": 107.515447,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 504,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-048",
+   "nib": "10.27.01.02.01689",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.901863,
+   "lon": 107.51947,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1082,
+   "pergeseran": {
+    "dx": 1.2,
+    "dy": -4.75
+   },
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-049",
+   "nib": "10.27.01.02.01390",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.904696,
+   "lon": 107.515014,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": "bukan",
+   "durasi_detik": 668,
+   "pergeseran": {
+    "dx": 0.17,
+    "dy": 0.33
+   },
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-050",
+   "nib": "10.27.01.01.01481",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.905395,
+   "lon": 107.516551,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "bukan",
+   "durasi_detik": 1380,
+   "pergeseran": null,
+   "letak_adm": "di_dalam",
+   "_kontrol": true
+  },
+  {
+   "id": "T-051",
+   "nib": "10.27.01.01.00846",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.896972,
+   "lon": 107.515488,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "terkonfirmasi",
+   "durasi_detik": 1499,
+   "pergeseran": null,
+   "letak_adm": "desa_lain",
+   "_kontrol": false
+  },
+  {
+   "id": "T-052",
+   "nib": "10.27.01.02.00643",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.899995,
+   "lon": 107.519701,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": "tidak_pasti",
+   "durasi_detik": 698,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-053",
+   "nib": "10.27.01.02.01239",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.896145,
+   "lon": 107.51718,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-054",
+   "nib": "10.27.01.02.00481",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.903847,
+   "lon": 107.514337,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-055",
+   "nib": "10.27.01.04.01621",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.897987,
+   "lon": 107.526149,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-056",
+   "nib": "10.27.01.04.01386",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.903493,
+   "lon": 107.527658,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-057",
+   "nib": "10.27.01.02.01148",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.906595,
+   "lon": 107.526884,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-058",
+   "nib": "10.27.01.04.00632",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.90489,
+   "lon": 107.522318,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-059",
+   "nib": "10.27.01.04.01037",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.898546,
+   "lon": 107.526542,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-060",
+   "nib": "10.27.01.04.00381",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.903674,
+   "lon": 107.526757,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-061",
+   "nib": "10.27.01.04.00289",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.897656,
+   "lon": 107.524812,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-062",
+   "nib": "10.27.01.04.01991",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.902932,
+   "lon": 107.519902,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-063",
+   "nib": "10.27.01.03.01450",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.89975,
+   "lon": 107.526308,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-064",
+   "nib": "10.27.01.01.00552",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.900545,
+   "lon": 107.517353,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-065",
+   "nib": "10.27.01.02.00964",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.902653,
+   "lon": 107.514803,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-066",
+   "nib": "10.27.01.01.01527",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.902504,
+   "lon": 107.521311,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-067",
+   "nib": "10.27.01.02.00648",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.906287,
+   "lon": 107.522416,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-068",
+   "nib": "10.27.01.02.00329",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.89702,
+   "lon": 107.518503,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-069",
+   "nib": "10.27.01.01.01263",
+   "desa": "Cibeber",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.899525,
+   "lon": 107.523538,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-070",
+   "nib": "10.27.01.03.00667",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.895442,
+   "lon": 107.516604,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-071",
+   "nib": "10.27.01.04.00666",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.902622,
+   "lon": 107.521547,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-072",
+   "nib": "10.27.01.04.00427",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.898182,
+   "lon": 107.524386,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-073",
+   "nib": "10.27.01.02.01720",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.899599,
+   "lon": 107.526834,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-074",
+   "nib": "10.27.01.02.01483",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.904033,
+   "lon": 107.519166,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-075",
+   "nib": "10.27.01.02.00208",
+   "desa": "Setiaratu",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_01",
+   "lat": -6.904399,
+   "lon": 107.519932,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-076",
+   "nib": "10.27.01.04.00609",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.907177,
+   "lon": 107.527508,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-077",
+   "nib": "10.27.01.03.00908",
+   "desa": "Setianagara",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.902104,
+   "lon": 107.515668,
+   "jenis": "shift",
+   "jenis_label": "Bidang Tidak Tepat/Shift",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-078",
+   "nib": "10.27.01.04.00557",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.901262,
+   "lon": 107.519884,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  },
+  {
+   "id": "T-079",
+   "nib": "10.27.01.04.01690",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.904651,
+   "lon": 107.515736,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": true
+  },
+  {
+   "id": "T-080",
+   "nib": "10.27.01.04.00190",
+   "desa": "Cikalang",
+   "kantah": "Kota Tasikmalaya",
+   "surveyor": "surveyor_02",
+   "lat": -6.9049,
+   "lon": 107.525945,
+   "jenis": "luar_adm",
+   "jenis_label": "Di Luar ADM",
+   "status": null,
+   "durasi_detik": null,
+   "pergeseran": null,
+   "letak_adm": null,
+   "_kontrol": false
+  }
+ ],
+ "rekap_lapangan": {
+  "total_titik": 80,
+  "selesai": 52,
+  "per_jenis": [
+   {
+    "jenis": "shift",
+    "jenis_label": "Bidang Tidak Tepat/Shift",
+    "selesai": 21,
+    "terkonfirmasi": 17,
+    "bukan": 2,
+    "tidak_pasti": 2
+   },
+   {
+    "jenis": "luar_adm",
+    "jenis_label": "Di Luar ADM",
+    "selesai": 24,
+    "terkonfirmasi": 16,
+    "bukan": 5,
+    "tidak_pasti": 3
+   }
+  ],
+  "kontrol": {
+   "n": 7,
+   "bukan": 6,
+   "anomali": 1
+  },
+  "pergeseran": {
+   "dx": [
+    1.05,
+    -3.57,
+    -2.12,
+    -4.9,
+    1.43,
+    -1.47,
+    2.53,
+    -0.62,
+    0.98,
+    -2.3,
+    -1.94,
+    0.55,
+    1.31,
+    -3.45,
+    -0.45,
+    1.62,
+    1.2
+   ],
+   "dy": [
+    4.52,
+    -0.26,
+    3.33,
+    2.99,
+    1.02,
+    -2.79,
+    -1.27,
+    -5.07,
+    0.89,
+    2.3,
+    -5.23,
+    1.36,
+    -1.56,
+    3.61,
+    -5.01,
+    -4.67,
+    -4.75
+   ]
+  },
+  "letak_adm": {
+   "desa_lain": 8,
+   "melintasi": 8,
+   "di_dalam": 5,
+   "tidak_pasti": 3
+  },
+  "cek_silang_kantah": {
+   "opsional": true,
+   "matriks": [
+    14,
+    2,
+    2,
+    5
+   ]
+  }
+ },
+ "antrian_progres": {
+  "per_jenis": [
+   {
+    "jenis": "overlap_gap",
+    "jenis_label": "Overlap/Gap",
+    "total": 120,
+    "selesai": 82
+   },
+   {
+    "jenis": "non_bidang",
+    "jenis_label": "Non Bidang",
+    "total": 40,
+    "selesai": 26
+   },
+   {
+    "jenis": "luar_adm",
+    "jenis_label": "Di Luar ADM",
+    "total": 60,
+    "selesai": 40
+   },
+   {
+    "jenis": "shift",
+    "jenis_label": "Bidang Tidak Tepat/Shift",
+    "total": 150,
+    "selesai": 105
+   },
+   {
+    "jenis": "luas_su",
+    "jenis_label": "Luas Tidak Sesuai SU",
+    "total": 96,
+    "selesai": 60
+   },
+   {
+    "jenis": "potong_tahu",
+    "jenis_label": "Bentuk Seragam/Potong Tahu",
+    "total": 60,
+    "selesai": 35
+   },
+   {
+    "jenis": "luas_tidak_wajar",
+    "jenis_label": "Luas Tidak Wajar",
+    "total": 40,
+    "selesai": 21
+   }
+  ],
+  "per_penilai": [
+   {
+    "penilai": "validator_tasik",
+    "total": 190,
+    "selesai": 122
+   },
+   {
+    "penilai": "penilai_tasik_02",
+    "total": 190,
+    "selesai": 106
+   },
+   {
+    "penilai": "penilai_tasik_03",
+    "total": 186,
+    "selesai": 100
+   }
+  ]
+ }
+}

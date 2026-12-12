@@ -1,0 +1,202 @@
+--- a/routes/api.php	2026-11-22 19:06:10.000000000 +0000
++++ b/routes/api.php	2026-11-23 02:56:11.032259176 +0000
+@@ -13,6 +13,7 @@
+ use App\Http\Controllers\Api\PemeriksaanController;
+ use App\Http\Controllers\Api\PerbaikanController;
+ use App\Http\Controllers\Api\PengaturanController;
++use App\Http\Controllers\Api\ParadigmaCleansingController;
+ use App\Http\Controllers\Api\ParadigmaProxyController;
+ use App\Http\Controllers\Api\PetaController;
+ use App\Http\Controllers\Api\PenilaianKantahController;
+@@ -341,6 +342,12 @@
+     // Pilihan kantah untuk form project (data milik Laravel, bukan FastAPI).
+     Route::get('paradigma-kantah', [ParadigmaProxyController::class, 'daftarKantah']);
+ 
++    // Data Cleansing: simpan hasil job PARADIGM-A ke project (jalur checker / shp_features saja).
++    // Project tujuan ditentukan otomatis dari kecamatan/kelurahan di layer persil.
++    Route::post('paradigma-cleansing/periksa', [ParadigmaCleansingController::class, 'periksa']);
++    Route::post('paradigma-cleansing/simpan', [ParadigmaCleansingController::class, 'simpan']);
++    Route::post('paradigma-cleansing/batal', [ParadigmaCleansingController::class, 'batal']);
++
+     Route::match(['get', 'post', 'put', 'patch', 'delete'], 'paradigma/{path}', [ParadigmaProxyController::class, 'teruskan'])
+         ->where('path', '.*');
+ });
+--- a/resources/js/modules/paradigma/api.js	2026-11-18 23:22:02.000000000 +0000
++++ b/resources/js/modules/paradigma/api.js	2026-11-23 02:56:11.032949871 +0000
+@@ -63,6 +63,18 @@
+     return data.data
+   },
+ 
++  // ---- Data Cleansing (endpoint Laravel, bukan proxy FastAPI) ----
++  // Project tujuan ditentukan server dari kecamatan/kelurahan di layer persil.
++  async periksaCleansing(jobId) {
++    const { data } = await http.post('/paradigma-cleansing/periksa', { job_id: jobId }, { timeout: T_PANJANG })
++    return data
++  },
++  async simpanCleansing(payload) {
++    const { data } = await http.post('/paradigma-cleansing/simpan', payload, { timeout: T_PANJANG })
++    return data
++  },
++  batalCleansing: (token) => http.post('/paradigma-cleansing/batal', { token }, { timeout: T_BIASA }).catch(() => null),
++
+   // ---- Proyek ----
+   daftarProyek: () => call('get', '/projects'),
+   buatProyek: (payload) => call('post', '/projects', { data: payload }),
+--- a/resources/js/modules/paradigma/pages/JobDetailPage.jsx	2026-11-18 23:22:02.000000000 +0000
++++ b/resources/js/modules/paradigma/pages/JobDetailPage.jsx	2026-11-23 02:56:32.041552514 +0000
+@@ -2,13 +2,14 @@
+ import { Link, useNavigate, useParams } from 'react-router-dom'
+ import {
+   ArrowLeft, CheckCircle2, Clock, Download, FileArchive, FileJson, FileSpreadsheet, FileText, Layers3,
+-  Map as MapIcon, Play, RefreshCw, ShieldCheck, Square, Trash2, XCircle,
++  Database, Map as MapIcon, Play, RefreshCw, ShieldCheck, Square, Trash2, XCircle,
+ } from 'lucide-react'
+ import { api } from '../api.js'
+ import { useAsync } from '../hooks.js'
+ import { ACTIVE_STATUSES, CHECKS, CHECK_BY_CODE, PARADIGMA_PATH, ROLE_BY_KEY } from '../constants.js'
+ import { angka, asNumber, formatBytes, formatTanggal, pesanError } from '../util.js'
+ import ResultsMap from '../ResultsMap.jsx'
++import SimpanCleansingModal from '../SimpanCleansingModal.jsx'
+ import {
+   Button, CheckCode, Chip, ChipList, Counter, EmptyState, ErrorBanner, JobStatusBadge, Notice, PageHeader, Panel,
+   ProgressBar, Spinner, Stat,
+@@ -85,6 +86,8 @@
+   const [errorAksi, setErrorAksi] = useState(null)
+   const [mengekspor, setMengekspor] = useState(null)
+   const [layerEkspor, setLayerEkspor] = useState([])
++  const [modalCleansing, setModalCleansing] = useState(false)
++  const [infoCleansing, setInfoCleansing] = useState(null)
+ 
+   const layerEksporEfektif = useMemo(() => {
+     if (layerEkspor.length > 0) return layerEkspor
+@@ -167,6 +170,11 @@
+             <Button kind="ghost" onClick={() => job.reload()}>
+               <RefreshCw size={16} /> Muat ulang
+             </Button>
++            {selesai && (
++              <Button onClick={() => { setInfoCleansing(null); setModalCleansing(true) }}>
++                <Database size={16} /> Simpan sebagai Data Cleansing
++              </Button>
++            )}
+             {bisaMulai && (
+               <Button onClick={() => aksi(() => api.mulaiJob(jobId))} disabled={sibuk}>
+                 <Play size={16} /> {j.status === 'draft' ? 'Jalankan job' : 'Jalankan ulang'}
+@@ -187,6 +195,7 @@
+       />
+ 
+       <ErrorBanner message={errorAksi} />
++      {infoCleansing && <Notice tone="success">{infoCleansing}</Notice>}
+       {j.error_message && <ErrorBanner message={j.error_message} />}
+ 
+       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+@@ -376,6 +385,20 @@
+               )}
+             </div>
+           )}
++
++          {selesai && (
++            <div className="mt-5 space-y-3 border-t border-slate-200 pt-4">
++              <div>
++                <strong className="block text-sm text-slate-800">Data Cleansing</strong>
++                <span className="text-xs text-slate-500">
++                  Kirim layer persil dan titik overlap/gap hasil job ini langsung ke sebuah project (data checker).
++                </span>
++              </div>
++              <Button onClick={() => { setInfoCleansing(null); setModalCleansing(true) }}>
++                <Database size={15} /> Simpan sebagai Data Cleansing
++              </Button>
++            </div>
++          )}
+         </Panel>
+ 
+         <Panel title="Informasi job" description="Snapshot konfigurasi dan input yang dipakai job ini.">
+@@ -472,6 +495,14 @@
+           </ol>
+         )}
+       </Panel>
++
++      {modalCleansing && (
++        <SimpanCleansingModal
++          job={j}
++          onClose={() => setModalCleansing(false)}
++          onSelesai={(r) => setInfoCleansing(r.message)}
++        />
++      )}
+     </div>
+   )
+ }
+--- a/resources/js/modules/paradigma/pages/JobPage.jsx	2026-11-18 23:22:02.000000000 +0000
++++ b/resources/js/modules/paradigma/pages/JobPage.jsx	2026-11-23 02:49:28.030420746 +0000
+@@ -1,12 +1,13 @@
+-import { useMemo } from 'react'
++import { useMemo, useState } from 'react'
+ import { Link, useSearchParams } from 'react-router-dom'
+-import { FileStack } from 'lucide-react'
++import { Database, FileStack } from 'lucide-react'
+ import { api } from '../api.js'
+ import { useAsync } from '../hooks.js'
+ import { CHECK_BY_CODE, PARADIGMA_PATH } from '../constants.js'
+ import { formatTanggal, pesanError } from '../util.js'
++import SimpanCleansingModal from '../SimpanCleansingModal.jsx'
+ import {
+-  Chip, ChipList, EmptyState, ErrorBanner, INPUT_CLASS, JobStatusBadge, PageHeader, Panel, ProgressBar, Spinner, Stat,
++  Button, Chip, ChipList, EmptyState, ErrorBanner, INPUT_CLASS, JobStatusBadge, Notice, PageHeader, Panel, ProgressBar, Spinner, Stat,
+   TABLE_WRAP, TD, TH,
+ } from '../ui.jsx'
+ 
+@@ -23,6 +24,8 @@
+ 
+   const namaProyek = useMemo(() => Object.fromEntries((proyek.data || []).map((p) => [p.id, p.name])), [proyek.data])
+   const daftar = job.data || []
++  const [jobCleansing, setJobCleansing] = useState(null)
++  const [infoCleansing, setInfoCleansing] = useState(null)
+ 
+   return (
+     <div className="space-y-5">
+@@ -52,6 +55,7 @@
+       </div>
+ 
+       {job.loading && <Spinner label="Memuat job..." />}
++      {infoCleansing && <Notice tone="success">{infoCleansing}</Notice>}
+       <ErrorBanner message={job.error ? pesanError(job.error, 'Gagal memuat job.') : null} />
+ 
+       {!job.loading && !job.error && daftar.length === 0 && (
+@@ -78,6 +82,7 @@
+                   <th className={TH}>Pemeriksaan</th>
+                   <th className={TH}>Progres</th>
+                   <th className={TH}>Dibuat</th>
++                  <th className={TH}>Aksi</th>
+                 </tr>
+               </thead>
+               <tbody className="divide-y divide-slate-100">
+@@ -101,6 +106,15 @@
+                       </div>
+                     </td>
+                     <td className={`${TD} whitespace-nowrap`}>{formatTanggal(j.created_at)}</td>
++                    <td className={`${TD} whitespace-nowrap`}>
++                      {j.status === 'completed' ? (
++                        <Button kind="ghost" small onClick={() => { setInfoCleansing(null); setJobCleansing(j) }}>
++                          <Database size={14} /> Simpan Data Cleansing
++                        </Button>
++                      ) : (
++                        <span className="text-xs text-slate-400">—</span>
++                      )}
++                    </td>
+                   </tr>
+                 ))}
+               </tbody>
+@@ -108,6 +122,14 @@
+           </div>
+         </Panel>
+       )}
++
++      {jobCleansing && (
++        <SimpanCleansingModal
++          job={jobCleansing}
++          onClose={() => setJobCleansing(null)}
++          onSelesai={(r) => setInfoCleansing(r.message)}
++        />
++      )}
+     </div>
+   )
+ }

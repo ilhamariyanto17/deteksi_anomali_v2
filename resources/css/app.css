@@ -1,0 +1,49 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.leaflet-tooltip.bpn-tooltip {
+  background: #0F1F3D;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 9px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.leaflet-tooltip.bpn-tooltip::before {
+  border-top-color: #0F1F3D;
+}
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  border-radius: 0.75rem;
+  /* Force a new stacking context so Leaflet's internal panes
+     (tile/overlay/marker/popup, z-index 200-700) can never render
+     above sticky headers/sidebars that sit outside the map. */
+  isolation: isolate;
+  z-index: 0;
+}
+
+.card {
+  @apply bg-white rounded-xl border border-slate-200 shadow-card;
+}
