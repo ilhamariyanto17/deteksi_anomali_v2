@@ -41,11 +41,11 @@ export function PageHeader({ eyebrow, title, description, actions }) {
 
 export function Panel({ title, description, aside, children, className = '' }) {
   return (
-    <section className={`rounded-xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
+    <section className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.12)] ${className}`}>
       {(title || aside) && (
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
-            {title && <h2 className="text-base font-semibold text-slate-900">{title}</h2>}
+            {title && <h2 className="text-[17px] font-bold text-slate-900">{title}</h2>}
             {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
           </div>
           {aside}
@@ -68,7 +68,7 @@ export function Stat({ label, value, tone }) {
 
 export function Counter({ children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
       {children}
     </span>
   )
@@ -210,7 +210,7 @@ export function Chip({ children }) {
 export function CheckCode({ check }) {
   return (
     <span
-      className="inline-flex h-7 min-w-[2.25rem] shrink-0 items-center justify-center rounded-md px-1.5 text-[11px] font-bold text-white"
+      className="inline-flex h-6 min-w-[2.25rem] shrink-0 items-center justify-center rounded-md px-2 text-[11px] font-bold tracking-wide text-white"
       style={{ background: check.color }}
     >
       {check.short}

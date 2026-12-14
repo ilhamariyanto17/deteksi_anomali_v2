@@ -28,3 +28,28 @@ export function pesanError(err, fallback = 'Permintaan gagal.') {
   if (err?.code === 'ECONNABORTED') return 'Permintaan melewati batas waktu.'
   return err?.message || fallback
 }
+
+/**
+ * Hitung ringkasan Overlap, Gap, dan Lainnya (Other) per persil dari GeoJSON layer `persil` hasil job.
+ * Dipakai bila summary dari mesin belum memuat ov/gap/oth. Kolom GeoPackage: OVERLAP, GAP (YA/TIDAK)
+ * dan OTHER (TIDAK atau nama jenisnya, mis. hole/sliver); nilai kosong dihitung "Kosong".
+ */
+export function hitungOvGapOth(geojson) {
+  const fitur = Array.isArray(geojson?.features) ? geojson.features : []
+  const awal = () => ({ anomali: 0, ya: 0, tidak: 0, kosong: 0 })
+  const hasil = { ov: awal(), gap: awal(), oth: awal() }
+  const kolom = { ov: 'OVERLAP', gap: 'GAP', oth: 'OTHER' }
+  for (const f of fitur) {
+    const props = {}
+    for (const [k, v] of Object.entries(f?.properties ?? {})) props[k.toUpperCase()] = v
+    for (const kode of Object.keys(kolom)) {
+      const nilai = String(props[kolom[kode]] ?? '').trim().toUpperCase()
+      const h = hasil[kode]
+      if (!nilai || nilai === 'NULL' || nilai === 'NONE') h.kosong += 1
+      else if (nilai === 'TIDAK') h.tidak += 1
+      else if (kode === 'oth' || nilai === 'YA') { h.ya += 1; h.anomali += 1 }
+      else h.tidak += 1
+    }
+  }
+  return hasil
+}

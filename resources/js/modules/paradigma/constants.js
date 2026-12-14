@@ -10,7 +10,28 @@ export const CHECKS = [
   { code: 'kl', label: 'Luas Tidak Wajar', short: 'KL', description: 'Luas bidang yang tidak wajar terhadap tipe hak dan tutupan lahan.', color: '#65a30d' },
 ]
 
-export const CHECK_BY_CODE = Object.fromEntries(CHECKS.map((c) => [c.code, c]))
+// Kartu "Ringkasan anomali" di halaman detail job. Terpisah dari CHECKS (yang dikirim ke mesin sebagai
+// selected_checks) supaya kontrak dengan paradigma-api tidak berubah: mesin yang sudah diperbarui melaporkan
+// Overlap, Gap, dan Lainnya (Other) sebagai tiga ringkasan sendiri-sendiri, sedangkan mesin lama hanya
+// melaporkan satu ringkasan gabungan "og".
+const KARTU_OG = { code: 'og', label: 'Overlap / Gap', short: 'OG', color: '#e11d48' }
+const KARTU_PISAH = [
+  { code: 'ov', label: 'Overlap', short: 'OV', color: '#e11d48' },
+  { code: 'gap', label: 'Gap', short: 'GAP', color: '#db2777' },
+  { code: 'oth', label: 'Lainnya (Other)', short: 'OTH', color: '#ea580c' },
+]
+const KARTU_LAIN = CHECKS.filter((c) => c.code !== 'og')
+
+export const SUMMARY_CARDS = [...KARTU_PISAH, ...KARTU_LAIN]
+
+/** Daftar kartu yang dipakai untuk satu job: ov/gap/oth bila ada di summary, kalau tidak jatuh ke "og" gabungan. */
+export function kartuRingkasan(summary) {
+  const ada = (kode) => summary?.[kode] && typeof summary[kode] === 'object' && 'anomali' in summary[kode]
+  if (KARTU_PISAH.some((k) => ada(k.code)) || !ada('og')) return SUMMARY_CARDS
+  return [KARTU_OG, ...KARTU_LAIN]
+}
+
+export const CHECK_BY_CODE = Object.fromEntries([...CHECKS, ...KARTU_PISAH].map((c) => [c.code, c]))
 
 export const LAYER_ROLES = [
   {

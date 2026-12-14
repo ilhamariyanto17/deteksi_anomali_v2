@@ -6,8 +6,8 @@ import {
 } from 'lucide-react'
 import { api } from '../api.js'
 import { useAsync } from '../hooks.js'
-import { ACTIVE_STATUSES, CHECKS, CHECK_BY_CODE, PARADIGMA_PATH, ROLE_BY_KEY } from '../constants.js'
-import { angka, asNumber, formatBytes, formatTanggal, pesanError } from '../util.js'
+import { ACTIVE_STATUSES, CHECK_BY_CODE, PARADIGMA_PATH, ROLE_BY_KEY, kartuRingkasan } from '../constants.js'
+import { angka, asNumber, formatBytes, formatTanggal, hitungOvGapOth, pesanError } from '../util.js'
 import ResultsMap from '../ResultsMap.jsx'
 import SimpanCleansingModal from '../SimpanCleansingModal.jsx'
 import {
@@ -21,6 +21,8 @@ const FORMAT_EKSPOR = [
   { key: 'geojson', label: 'GeoJSON', icon: FileJson },
   { key: 'csv', label: 'CSV', icon: FileSpreadsheet },
 ]
+
+const BATAS_TURUNAN = 100_000 // batas jumlah persil untuk menghitung ringkasan dari layer di browser
 
 const anomaliDari = (summary, kode) => {
   const v = summary?.[kode]
@@ -50,23 +52,63 @@ const NADA_EVENT = {
 }
 
 function Gate0Metrik({ gate0 }) {
+  const tidakDiproses = asNumber(gate0.unprocessed_count)
+  // [label, nilai, gaya kartu, gaya angka]
   const item = [
-    ['Total masuk', gate0.total, ''],
-    ['Tidak diproses', gate0.unprocessed_count, asNumber(gate0.unprocessed_count) === 0 ? 'text-emerald-600' : 'text-amber-600'],
-    ['Lolos Gate 0', gate0.clean_count, 'text-emerald-600'],
-    ['Geometri invalid', gate0.invalid_geometry_count, ''],
-    ['Duplikat ID', gate0.duplicate_id_count, ''],
-    ['Duplikat geometri', gate0.duplicate_geometry_count, ''],
+    ['Total masuk', gate0.total, 'border-slate-200 bg-white', 'text-slate-900'],
+    [
+      'Tidak diproses', gate0.unprocessed_count,
+      tidakDiproses === 0 ? 'border-slate-200 bg-white' : 'border-amber-200 bg-amber-50',
+      tidakDiproses === 0 ? 'text-emerald-700' : 'text-amber-700',
+    ],
+    ['Lolos Gate 0', gate0.clean_count, 'border-emerald-200 bg-emerald-50', 'text-emerald-700'],
+    ['Geometri invalid', gate0.invalid_geometry_count, 'border-slate-200 bg-white', 'text-slate-900'],
+    ['Duplikat ID', gate0.duplicate_id_count, 'border-slate-200 bg-white', 'text-slate-900'],
+    ['Duplikat geometri', gate0.duplicate_geometry_count, 'border-slate-200 bg-white', 'text-slate-900'],
   ]
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      {item.map(([label, nilai, warna]) => (
-        <div key={label} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
-          <span className="block text-xs text-slate-500">{label}</span>
-          <strong className={`text-lg ${warna || 'text-slate-900'}`}>{angka(asNumber(nilai))}</strong>
+      {item.map(([label, nilai, kartu, warna]) => (
+        <div key={label} className={`rounded-xl border px-4 py-3.5 ${kartu}`}>
+          <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</span>
+          <strong className={`mt-1 block text-xl font-bold leading-tight ${warna}`}>{angka(asNumber(nilai))}</strong>
         </div>
       ))}
     </div>
+  )
+}
+
+function KartuAnomali({ cek, item, totalPersil }) {
+  const jumlah = asNumber(item?.anomali)
+  const persen = totalPersil > 0 ? (jumlah / totalPersil) * 100 : 0
+  return (
+    <article className="rounded-xl border border-slate-200 bg-white px-4 py-3.5">
+      <div className="flex items-center gap-2.5">
+        <CheckCode check={cek} />
+        <h3 className="min-w-0 truncate text-[13px] font-semibold text-slate-700" title={cek.label}>{cek.label}</h3>
+      </div>
+
+      <div className="mt-3 flex items-end justify-between gap-2">
+        <strong className="text-2xl font-bold leading-none text-slate-900">{item ? angka(jumlah) : '—'}</strong>
+        {item ? (
+          <span className="text-xs font-medium text-slate-400">{persen.toFixed(1)}%</span>
+        ) : (
+          <span className="text-xs text-slate-400">Tidak dijalankan</span>
+        )}
+      </div>
+
+      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+        <div className="h-full rounded-full" style={{ width: `${Math.min(100, persen)}%`, background: cek.color }} />
+      </div>
+
+      {item && (
+        <p className="mt-2.5 flex flex-wrap gap-x-3 text-[11px] text-slate-500">
+          <span>Ya <strong className="font-semibold text-slate-600">{angka(asNumber(item.ya))}</strong></span>
+          <span>Tidak <strong className="font-semibold text-slate-600">{angka(asNumber(item.tidak))}</strong></span>
+          <span>Kosong <strong className="font-semibold text-slate-600">{angka(asNumber(item.kosong))}</strong></span>
+        </p>
+      )}
+    </article>
   )
 }
 
@@ -82,13 +124,27 @@ export default function JobDetailPage() {
   const layerQuery = useAsync(() => api.layerJob(jobId), [jobId, selesai], { enabled: Boolean(jobId) && selesai })
   const layers = layerQuery.data || []
 
+  // Mesin yang belum melaporkan ov/gap/oth di summary: hitung dari kolom OVERLAP/GAP/OTHER layer persil.
+  const layerPersil = layers.find((l) => l.name === 'persil')
+  const summaryAsli = j?.summary ?? {}
+  const perluTurunan =
+    selesai && Boolean(layerPersil) && asNumber(layerPersil.feature_count) <= BATAS_TURUNAN &&
+    !['ov', 'gap', 'oth'].some((k) => anomaliDari(summaryAsli, k))
+  const turunan = useAsync(
+    async () => {
+      const hasil = await api.geojsonLayer(jobId, 'persil')
+      return hitungOvGapOth(typeof hasil === 'string' ? JSON.parse(hasil) : hasil)
+    },
+    [jobId, perluTurunan],
+    { enabled: perluTurunan },
+  )
+
   const [sibuk, setSibuk] = useState(false)
   const [errorAksi, setErrorAksi] = useState(null)
   const [mengekspor, setMengekspor] = useState(null)
   const [layerEkspor, setLayerEkspor] = useState([])
   const [modalCleansing, setModalCleansing] = useState(false)
   const [infoCleansing, setInfoCleansing] = useState(null)
-  const [ringkasanKecil, setRingkasanKecil] = useState(false) // minimize panel Ringkasan anomali
   const [logKecil, setLogKecil] = useState(false) // minimize panel Log eksekusi
 
   const layerEksporEfektif = useMemo(() => {
@@ -147,9 +203,10 @@ export default function JobDetailPage() {
   const bisaMulai = ['draft', 'failed', 'cancelled'].includes(j.status)
   const gate0 = j.gate0_summary ?? {}
   const adaGate0 = Object.keys(gate0).length > 0
-  const summary = j.summary ?? {}
+  const summary = turunan.data ? { ...summaryAsli, ...turunan.data, og: undefined } : summaryAsli
   const totalPersil = asNumber(summary.total_persil)
-  const totalTemuan = CHECKS.reduce((t, c) => t + asNumber(anomaliDari(summary, c.code)?.anomali), 0)
+  const kartu = kartuRingkasan(summary)
+  const totalTemuan = kartu.reduce((t, c) => t + asNumber(anomaliDari(summary, c.code)?.anomali), 0)
   const events = j.events ?? []
   const inputs = j.inputs ?? []
   const artefak = j.artifacts ?? []
@@ -259,91 +316,23 @@ export default function JobDetailPage() {
         <Panel
           title="Ringkasan anomali"
           description="Satu persil dapat memiliki lebih dari satu temuan. Persentase dihitung terhadap total persil hasil analisis."
-          aside={
-            <div className="flex items-center gap-2">
-              <Counter>{angka(totalPersil)} persil</Counter>
-              <Button kind="ghost" small onClick={() => setRingkasanKecil((v) => !v)} aria-expanded={!ringkasanKecil}>
-                {ringkasanKecil ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
-                {ringkasanKecil ? 'Perluas' : 'Minimalkan'}
-              </Button>
-            </div>
-          }
+          aside={<Counter>{angka(totalPersil)} persil</Counter>}
         >
-          {ringkasanKecil ? (
-            // Tampilan minimize: satu baris ringkas berisi kode pemeriksaan + jumlah temuan.
-            <div className="flex flex-wrap gap-2">
-              {CHECKS.map((cek) => {
-                const item = anomaliDari(summary, cek.code)
-                return (
-                  <span key={cek.code} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white py-1 pl-1 pr-3">
-                    <CheckCode check={cek} />
-                    <strong className="text-sm text-slate-900">{item ? angka(asNumber(item.anomali)) : '—'}</strong>
-                  </span>
-                )
-              })}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {kartu.map((cek) => (
+              <KartuAnomali key={cek.code} cek={cek} item={anomaliDari(summary, cek.code)} totalPersil={totalPersil} />
+            ))}
+          </div>
+
+          {summary.layer_counts && typeof summary.layer_counts === 'object' && (
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
+              {Object.entries(summary.layer_counts).map(([nama, jumlah]) => (
+                <span key={nama} className="inline-flex items-center gap-1.5">
+                  <Layers3 size={14} className="text-slate-400" />
+                  {nama.replaceAll('_', ' ')}: <strong className="font-semibold text-slate-700">{angka(asNumber(jumlah))}</strong>
+                </span>
+              ))}
             </div>
-          ) : (
-            <>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {CHECKS.map((cek) => {
-                  const item = anomaliDari(summary, cek.code)
-                  const jumlah = asNumber(item?.anomali)
-                  const persen = totalPersil > 0 ? (jumlah / totalPersil) * 100 : 0
-                  return (
-                    <article key={cek.code} className="rounded-lg border border-slate-200 bg-white p-3">
-                      <div className="flex items-center gap-2.5">
-                        <CheckCode check={cek} />
-                        <h3 className="min-w-0 truncate text-[13px] font-semibold text-slate-800" title={cek.label}>{cek.label}</h3>
-                      </div>
-
-                      <div className="mt-2.5 flex items-end justify-between gap-2">
-                        <strong className="text-xl font-bold leading-none text-slate-900">
-                          {item ? angka(jumlah) : '—'}
-                        </strong>
-                        {item ? (
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-                            {persen.toFixed(1)}%
-                          </span>
-                        ) : (
-                          <span className="text-xs text-slate-400">Tidak dijalankan</span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-[11px] text-slate-500">persil anomali</p>
-
-                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
-                        <div className="h-full rounded-full" style={{ width: `${Math.min(100, persen)}%`, background: cek.color }} />
-                      </div>
-
-                      {item && (
-                        <dl className="mt-2.5 grid grid-cols-3 divide-x divide-slate-200 rounded-md bg-slate-50 py-1.5 text-center">
-                          {[
-                            ['Ya', item.ya],
-                            ['Tidak', item.tidak],
-                            ['Kosong', item.kosong],
-                          ].map(([nama, nilai]) => (
-                            <div key={nama} className="px-1">
-                              <dd className="text-sm font-semibold text-slate-800">{angka(asNumber(nilai))}</dd>
-                              <dt className="text-[11px] text-slate-500">{nama}</dt>
-                            </div>
-                          ))}
-                        </dl>
-                      )}
-                    </article>
-                  )
-                })}
-              </div>
-
-              {summary.layer_counts && typeof summary.layer_counts === 'object' && (
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
-                  {Object.entries(summary.layer_counts).map(([nama, jumlah]) => (
-                    <span key={nama} className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
-                      <Layers3 size={14} />
-                      {nama.replaceAll('_', ' ')}: <strong className="text-slate-800">{angka(asNumber(jumlah))}</strong>
-                    </span>
-                  ))}
-                </div>
-              )}
-            </>
           )}
         </Panel>
       )}
