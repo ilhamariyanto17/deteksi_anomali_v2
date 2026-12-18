@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import { api } from '../api.js'
 import { useAsync } from '../hooks.js'
-import { ACTIVE_STATUSES, CHECK_BY_CODE, PARADIGMA_PATH, ROLE_BY_KEY, kartuRingkasan } from '../constants.js'
+import { ACTIVE_STATUSES, CHECK_BY_CODE, PARADIGMA_PATH, ROLE_BY_KEY, ambilRingkasan, kartuRingkasan } from '../constants.js'
 import { angka, asNumber, formatBytes, formatTanggal, hitungOvGapOth, pesanError } from '../util.js'
 import ResultsMap from '../ResultsMap.jsx'
 import SimpanCleansingModal from '../SimpanCleansingModal.jsx'
@@ -24,10 +24,7 @@ const FORMAT_EKSPOR = [
 
 const BATAS_TURUNAN = 100_000 // batas jumlah persil untuk menghitung ringkasan dari layer di browser
 
-const anomaliDari = (summary, kode) => {
-  const v = summary?.[kode]
-  return v && typeof v === 'object' && 'anomali' in v ? v : null
-}
+const anomaliDari = (summary, kode) => ambilRingkasan(summary, kode)
 
 const mappingDari = (input) => {
   const v = input?.field_mapping?.mapping
@@ -124,12 +121,12 @@ export default function JobDetailPage() {
   const layerQuery = useAsync(() => api.layerJob(jobId), [jobId, selesai], { enabled: Boolean(jobId) && selesai })
   const layers = layerQuery.data || []
 
-  // Mesin yang belum melaporkan ov/gap/oth di summary: hitung dari kolom OVERLAP/GAP/OTHER layer persil.
+  // Mesin yang belum melaporkan overlap/gap/other di summary: hitung dari kolom OVERLAP/GAP/OTHER layer persil.
   const layerPersil = layers.find((l) => l.name === 'persil')
   const summaryAsli = j?.summary ?? {}
   const perluTurunan =
     selesai && Boolean(layerPersil) && asNumber(layerPersil.feature_count) <= BATAS_TURUNAN &&
-    !['ov', 'gap', 'oth'].some((k) => anomaliDari(summaryAsli, k))
+    !['overlap', 'gap', 'other'].some((k) => anomaliDari(summaryAsli, k))
   const turunan = useAsync(
     async () => {
       const hasil = await api.geojsonLayer(jobId, 'persil')

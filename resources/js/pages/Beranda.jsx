@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Database, ShieldCheck, AlertTriangle, PieChart as PieIcon, ClipboardCheck, Clock, Trophy, ChevronRight, MapPin } from 'lucide-react'
-import Topbar from '../../components/Topbar.jsx'
-import StatCard from '../../components/StatCard.jsx'
-import AnomaliBarChart from '../../components/AnomaliBarChart.jsx'
-import TrendAnomaliChart from '../../components/TrendAnomaliChart.jsx'
-import ProgressBar from '../../components/ProgressBar.jsx'
-import MapView from '../../components/MapView.jsx'
-import { apiGet, apiGetPetaLayers, apiGetPetaRingkasanProject } from '../../api/client.js'
-import { buildWmsLayerProps } from '../../api/geoserver.js'
-import { formatNumber, formatPercent } from '../../utils/format.js'
-import { useAuth } from '../../auth/AuthContext.jsx'
+import Topbar from '../components/Topbar.jsx'
+import StatCard from '../components/StatCard.jsx'
+import AnomaliBarChart from '../components/AnomaliBarChart.jsx'
+import TrendAnomaliChart from '../components/TrendAnomaliChart.jsx'
+import ProgressBar from '../components/ProgressBar.jsx'
+import MapView from '../components/MapView.jsx'
+import { apiGet, apiGetPetaLayers, apiGetPetaRingkasanProject } from '../api/client.js'
+import { buildWmsLayerProps } from '../api/geoserver.js'
+import { formatNumber, formatPercent } from '../utils/format.js'
+import { useAuth } from '../auth/AuthContext.jsx'
 
 const ALUR_ICON_COLOR = {
   Detected: 'bg-red-100 text-red-600',
@@ -51,6 +51,8 @@ export default function Dashboard() {
   const { user } = useAuth()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [errorBeranda, setErrorBeranda] = useState('')
+  const [muatUlang, setMuatUlang] = useState(0)
 
   const [layers, setLayers] = useState(null)
   const [projectPins, setProjectPins] = useState([])
@@ -91,13 +93,23 @@ export default function Dashboard() {
   useEffect(() => {
     let mounted = true
     setLoading(true)
+    setErrorBeranda('')
     apiGet('/beranda', selectedProjectId ? { dataset_id: selectedProjectId } : {}).then((beranda) => {
       if (!mounted) return
       setData(beranda)
       setLoading(false)
+    }).catch((e) => {
+      // Sebelumnya tanpa catch: kalau request gagal/timeout, halaman terus "Memuat data dashboard..." selamanya.
+      if (!mounted) return
+      setErrorBeranda(
+        e?.code === 'ECONNABORTED'
+          ? 'Memuat data dashboard terlalu lama (timeout).'
+          : (e?.response?.data?.message || e?.message || 'Gagal memuat data dashboard.')
+      )
+      setLoading(false)
     })
     return () => { mounted = false }
-  }, [selectedProjectId])
+  }, [selectedProjectId, muatUlang])
 
   // Peta sebaran: SELALU dirender lewat WMS GeoServer (raster, digambar
   // server) — TIDAK lagi mengunduh geometry lewat WFS untuk diwarnai manual
@@ -183,6 +195,14 @@ export default function Dashboard() {
   )
 
   if (loading || !data) {
+    if (errorBeranda && !loading) {
+      return (
+        <div className="flex-1 flex flex-col items-center justify-center gap-2 text-sm text-red-500">
+          <span>{errorBeranda}</span>
+          <button type="button" className="underline" onClick={() => setMuatUlang((n) => n + 1)}>Coba lagi</button>
+        </div>
+      )
+    }
     return (
       <div className="flex-1 flex items-center justify-center text-slate-400 text-sm">Memuat data dashboard...</div>
     )

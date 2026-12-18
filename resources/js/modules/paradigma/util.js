@@ -37,8 +37,8 @@ export function pesanError(err, fallback = 'Permintaan gagal.') {
 export function hitungOvGapOth(geojson) {
   const fitur = Array.isArray(geojson?.features) ? geojson.features : []
   const awal = () => ({ anomali: 0, ya: 0, tidak: 0, kosong: 0 })
-  const hasil = { ov: awal(), gap: awal(), oth: awal() }
-  const kolom = { ov: 'OVERLAP', gap: 'GAP', oth: 'OTHER' }
+  const hasil = { overlap: awal(), gap: awal(), other: awal() }
+  const kolom = { overlap: 'OVERLAP', gap: 'GAP', other: 'OTHER' }
   for (const f of fitur) {
     const props = {}
     for (const [k, v] of Object.entries(f?.properties ?? {})) props[k.toUpperCase()] = v
@@ -47,7 +47,7 @@ export function hitungOvGapOth(geojson) {
       const h = hasil[kode]
       if (!nilai || nilai === 'NULL' || nilai === 'NONE') h.kosong += 1
       else if (nilai === 'TIDAK') h.tidak += 1
-      else if (kode === 'oth' || nilai === 'YA') { h.ya += 1; h.anomali += 1 }
+      else if (kode === 'other' || nilai === 'YA') { h.ya += 1; h.anomali += 1 }
       else h.tidak += 1
     }
   }

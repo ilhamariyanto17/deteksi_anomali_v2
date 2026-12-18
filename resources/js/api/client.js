@@ -107,7 +107,8 @@ const ENDPOINT_DATA_ASLI = [
 export async function apiGet(path, params = {}) {
   if (ENDPOINT_DATA_ASLI.includes(path)) {
     try {
-      const { data } = await http.get(path, { params })
+      // timeout 60 dtk (default axios 6 dtk terlalu pendek untuk endpoint ringkasan data asli)
+      const { data } = await http.get(path, { params, timeout: 60 * 1000 })
       return data
     } catch (err) {
       // Fallback ke mock HANYA saat memang belum login (dipakai halaman
@@ -169,7 +170,11 @@ export async function apiPut(path, payload = {}) {
 /** Daftar semua kategori/kelompok data SHP beserta ringkasannya. */
 export async function apiListDataset({ sumber } = {}) {
   // sumber: 'standar' (data sebelum cleansing, shp_features) | 'cleansing' (shp_persil_cleansing)
-  const { data } = await http.get('/impor/dataset', { params: sumber === 'cleansing' ? { sumber } : undefined })
+  // timeout lebih longgar dari default (6 dtk): daftar ini menghitung ringkasan tiap project dari tabel bidang.
+  const { data } = await http.get('/impor/dataset', {
+    params: sumber === 'cleansing' ? { sumber } : undefined,
+    timeout: 2 * 60 * 1000,
+  })
   return data.data
 }
 

@@ -40,57 +40,112 @@ class ImporShpController extends Controller
      *  kelurahan/upload-terbaru di tiap baris murni dari jalur itu saja — bukan gabungan checker+validator. */
     public function index(Request $request): JsonResponse
     {
-        $user = $request->user();
         $tipeData = $this->tipeDataDaftar($request);
 
-        $relasiNama = match ($tipeData) {
-            'validator' => 'featuresValidasi',
-            'cleansing' => 'persilCleansing',
-            default => 'features',
+        $modelFitur = match ($tipeData) {
+            'validator' => ShpFeatureValidasi::class,
+            'cleansing' => ShpPersilCleansing::class,
+            default => ShpFeature::class,
         };
 
-        $query = ShpDataset::with([
-            'uploads' => fn ($q) => $q->where('tipe_data', $tipeData)->where('jenis_geometri', 'polygon')->latest('diunggah_pada')->limit(1),
-            'kantah',
-        ])
-            ->whereHas($relasiNama);
+        $query = ShpDataset::with('kantah');
         $this->batasiKeKantahSendiri($query, $request);
+        $semua = $query->orderByDesc('updated_at')->get();
+        if ($semua->isEmpty()) {
+            return response()->json(['data' => []]);
+        }
+        $ids = $semua->pluck('id')->all();
 
-        $datasets = $query
-            ->orderByDesc('updated_at')
+        // PERFORMA: dulu tiap dataset menjalankan ~7 query ke tabel bidang (whereHas, DISTINCT kecamatan,
+        // DISTINCT kelurahan, COUNT fitur, COUNT anomali, ...). Dengan jutaan baris itu bisa puluhan detik
+        // -> request kena timeout -> tabel "Kategori Data Tersimpan" kosong. Sekarang hanya 2 pass ke tabel
+        // bidang (hitungan + kombinasi wilayah) untuk SEMUA dataset sekaligus, lewat GROUP BY dataset_id.
+        $hitung = $modelFitur::query()
+            ->whereIn('dataset_id', $ids)
+            ->selectRaw("dataset_id, COUNT(*) AS total_fitur, SUM(CASE WHEN status_anomali = 'anomali' THEN 1 ELSE 0 END) AS total_anomali")
+            ->groupBy('dataset_id')
             ->get()
-            ->map(function (ShpDataset $d) use ($tipeData) {
-                $buatRelasiFitur = fn () => $this->relasiFiturUntuk($d, $tipeData);
+            ->keyBy('dataset_id');
 
-                return [
-                    'id' => $d->id,
-                    'kode' => $d->kode,
-                    'nama' => $d->nama,
-                    'wilayah' => $d->nilaiDistinctUntukRelasi($buatRelasiFitur(), 'kecamatan'),
-                    'kelurahan' => $d->nilaiDistinctUntukRelasi($buatRelasiFitur(), 'kelurahan'),
-                    'kantah' => $d->kantah ? ['id' => $d->kantah->id, 'kode' => $d->kantah->kode, 'nama' => $d->kantah->nama] : null,
-                    'total_upload' => $d->uploads()->where('tipe_data', $tipeData)->where('jenis_geometri', 'polygon')->count(),
-                    'total_titik' => $d->titik()->where('tipe_data', $tipeData)->count(),
-                    'total_vektor' => $d->vektor()->where('tipe_data', $tipeData)->count(),
-                    'total_fitur' => $buatRelasiFitur()->count(),
-                    'total_anomali' => $buatRelasiFitur()->where('status_anomali', 'anomali')->count(),
-                    'diperbarui_pada' => $d->updated_at,
-                    'upload_terbaru' => $d->uploads->first() ? [
-                        'id' => $d->uploads->first()->id,
-                        'nama_file_asli' => $d->uploads->first()->nama_file_asli,
-                        'diunggah_pada' => $d->uploads->first()->diunggah_pada,
-                        'diunggah_oleh' => $d->uploads->first()->diunggah_oleh,
-                        // Sejak zip asli tidak lagi disimpan permanen (lihat
-                        // ShpImportService::proses()), path_zip bisa null untuk
-                        // upload baru — dipakai frontend menonaktifkan tombol unduh.
-                        'path_zip' => $d->uploads->first()->path_zip,
-                    ] : null,
-                    'tipe_data' => $tipeData,
-                    // 'standar' (data sebelum cleansing, shp_features / validasi) atau
-                    // 'cleansing' (shp_persil_cleansing) — sesuai query `sumber`.
-                    'sumber' => $tipeData === 'cleansing' ? 'cleansing' : 'standar',
-                ];
-            });
+        // Hanya project yang punya data di jalur ini (setara whereHas versi lama).
+        $daftar = $semua->filter(fn (ShpDataset $d) => (int) ($hitung->get($d->id)?->total_fitur ?? 0) > 0)->values();
+        if ($daftar->isEmpty()) {
+            return response()->json(['data' => []]);
+        }
+        $ids = $daftar->pluck('id')->all();
+
+        $kombinasi = $modelFitur::query()
+            ->whereIn('dataset_id', $ids)
+            ->where(fn ($q) => $q->whereNotNull('kecamatan')->orWhereNotNull('kelurahan'))
+            ->select('dataset_id', 'kecamatan', 'kelurahan')
+            ->distinct()
+            ->get()
+            ->groupBy('dataset_id');
+
+        $gabungNilai = function ($baris, string $kolom): ?string {
+            $nilai = $baris->pluck($kolom)
+                ->map(fn ($v) => trim((string) $v))
+                ->filter(fn ($v) => $v !== '')
+                ->unique()
+                ->sort()
+                ->values();
+
+            return $nilai->isEmpty() ? null : $nilai->implode(', ');
+        };
+
+        $hitungUpload = ShpUpload::query()
+            ->whereIn('dataset_id', $ids)->where('tipe_data', $tipeData)->where('jenis_geometri', 'polygon')
+            ->selectRaw('dataset_id, COUNT(*) AS total')->groupBy('dataset_id')
+            ->pluck('total', 'dataset_id');
+
+        // Upload polygon terbaru PER dataset.
+        $uploadTerbaru = ShpUpload::query()
+            ->whereIn('dataset_id', $ids)->where('tipe_data', $tipeData)->where('jenis_geometri', 'polygon')
+            ->orderByDesc('diunggah_pada')
+            ->get()
+            ->groupBy('dataset_id')
+            ->map(fn ($u) => $u->first());
+
+        $hitungTitik = ShpTitik::query()
+            ->whereIn('dataset_id', $ids)->where('tipe_data', $tipeData)
+            ->selectRaw('dataset_id, COUNT(*) AS total')->groupBy('dataset_id')
+            ->pluck('total', 'dataset_id');
+
+        $hitungVektor = ShpVektor::query()
+            ->whereIn('dataset_id', $ids)->where('tipe_data', $tipeData)
+            ->selectRaw('dataset_id, COUNT(*) AS total')->groupBy('dataset_id')
+            ->pluck('total', 'dataset_id');
+
+        $datasets = $daftar->map(function (ShpDataset $d) use (
+            $tipeData, $hitung, $kombinasi, $gabungNilai, $hitungUpload, $uploadTerbaru, $hitungTitik, $hitungVektor
+        ) {
+            $up = $uploadTerbaru->get($d->id);
+            $baris = $kombinasi->get($d->id, collect());
+
+            return [
+                'id' => $d->id,
+                'kode' => $d->kode,
+                'nama' => $d->nama,
+                'wilayah' => $gabungNilai($baris, 'kecamatan'),
+                'kelurahan' => $gabungNilai($baris, 'kelurahan'),
+                'kantah' => $d->kantah ? ['id' => $d->kantah->id, 'kode' => $d->kantah->kode, 'nama' => $d->kantah->nama] : null,
+                'total_upload' => (int) ($hitungUpload[$d->id] ?? 0),
+                'total_titik' => (int) ($hitungTitik[$d->id] ?? 0),
+                'total_vektor' => (int) ($hitungVektor[$d->id] ?? 0),
+                'total_fitur' => (int) ($hitung->get($d->id)?->total_fitur ?? 0),
+                'total_anomali' => (int) ($hitung->get($d->id)?->total_anomali ?? 0),
+                'diperbarui_pada' => $d->updated_at,
+                'upload_terbaru' => $up ? [
+                    'id' => $up->id,
+                    'nama_file_asli' => $up->nama_file_asli,
+                    'diunggah_pada' => $up->diunggah_pada,
+                    'diunggah_oleh' => $up->diunggah_oleh,
+                    'path_zip' => $up->path_zip,
+                ] : null,
+                'tipe_data' => $tipeData,
+                'sumber' => $tipeData === 'cleansing' ? 'cleansing' : 'standar',
+            ];
+        })->values();
 
         return response()->json(['data' => $datasets]);
     }

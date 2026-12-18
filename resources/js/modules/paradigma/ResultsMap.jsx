@@ -5,21 +5,8 @@ import { Layers, MapPinned } from 'lucide-react'
 import { api } from './api.js'
 import { angka, pesanError } from './util.js'
 import { ErrorBanner, Notice, Spinner } from './ui.jsx'
+import { adaAnomali, escapeHtml as esc, popupPersil } from './anomalyFields.js'
 
-// Kolom hasil analisis pada layer persil (nama kolom GeoPackage dari mesin QGIS).
-const KOLOM_ANOMALI = ['BATAS_ADM', 'NON_BIDANG', 'LUAS_SU', 'LU_TDK_WAJ', 'BIDTDKTEPA', 'LUASSERAGA', 'OVERLAPGAP', 'OVERLAP', 'GAP', 'OTHER']
-const LABEL_ANOMALI = {
-  BATAS_ADM: 'Batas administrasi',
-  NON_BIDANG: 'Non-bidang',
-  LUAS_SU: 'Luas SU',
-  LU_TDK_WAJ: 'Luas tidak wajar',
-  BIDTDKTEPA: 'Bidang tidak tepat',
-  LUASSERAGA: 'Luas seragam',
-  OVERLAPGAP: 'Overlap / gap',
-  OVERLAP: 'Overlap',
-  GAP: 'Gap',
-  OTHER: 'Lainnya (hole / sliver)',
-}
 const BATAS_FITUR_PETA = 100_000
 
 class Pembatas extends Component {
@@ -32,30 +19,8 @@ class Pembatas extends Component {
   }
 }
 
-const esc = (v) =>
-  String(v ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-
 const geojsonValid = (d) =>
   Boolean(d) && typeof d === 'object' && (d.type === 'FeatureCollection' ? Array.isArray(d.features) : ['Feature', 'GeometryCollection'].includes(d.type))
-
-function adaAnomali(props) {
-  return KOLOM_ANOMALI.some((kolom) => {
-    const nilai = String(props[kolom] ?? '').trim().toUpperCase()
-    if (!nilai) return false
-    return ['OVERLAPGAP', 'OTHER'].includes(kolom) ? nilai !== 'TIDAK' : nilai === 'YA'
-  })
-}
-
-function popupPersil(props) {
-  const id = props.ID ?? props.ID_PERSIL ?? props.ID_PERSIL_1 ?? '—'
-  const baris = KOLOM_ANOMALI.map((kolom) => {
-    const nilai = String(props[kolom] ?? '').trim()
-    if (!nilai) return ''
-    const buruk = nilai.toUpperCase() === 'YA' || (['OVERLAPGAP', 'OTHER'].includes(kolom) && nilai.toUpperCase() !== 'TIDAK')
-    return `<tr><td style="padding:1px 8px 1px 0">${LABEL_ANOMALI[kolom]}</td><td style="font-weight:600;color:${buruk ? '#be123c' : '#047857'}">${esc(nilai)}</td></tr>`
-  }).join('')
-  return `<div style="font-size:12px"><strong>${esc(id)}</strong><table style="margin-top:4px">${baris}</table></div>`
-}
 
 function warnaTitik(props) {
   const jenis = String(props.JENIS ?? '').toLowerCase()

@@ -184,6 +184,7 @@ export default function ImporData() {
     apiListKantah().then((d) => setKantahList(d || [])).catch(() => {})
   }, [adalahAdmin])
   const [loadingDatasets, setLoadingDatasets] = useState(true)
+  const [errorDaftar, setErrorDaftar] = useState('')
   const [riwayatFilter, setRiwayatFilter] = useState('semua')
   const [riwayatSearch, setRiwayatSearch] = useState('')
   const [filterKantah, setFilterKantah] = useState('semua') // khusus admin: tampilkan/pilih per kantah
@@ -201,12 +202,16 @@ export default function ImporData() {
 
   const fetchDatasets = async (sumber = sumberData) => {
     setLoadingDatasets(true)
+    setErrorDaftar('')
     try {
       const data = await apiListDataset({ sumber })
       setDatasets(data || [])
-    } catch {
-      // Backend belum berjalan / gagal dihubungi — biarkan daftar kosong,
-      // pesan kegagalan hanya relevan saat proses upload dilakukan.
+    } catch (e) {
+      setErrorDaftar(
+        e?.code === 'ECONNABORTED'
+          ? 'Memuat daftar kategori terlalu lama (timeout).'
+          : (e?.response?.data?.message || 'Gagal memuat daftar kategori.')
+      )
     } finally {
       setLoadingDatasets(false)
     }
@@ -1422,7 +1427,14 @@ export default function ImporData() {
               <tr><td colSpan={7} className="py-6 text-center text-slate-400">Memuat data...</td></tr>
             )}
             {!loadingDatasets && filteredDatasets.length === 0 && (
-              <tr><td colSpan={7} className="py-6 text-center text-slate-400">Belum ada kategori data. Unggah file SHP pertama Anda di atas.</td></tr>
+              errorDaftar ? (
+                <tr><td colSpan={7} className="py-6 text-center text-red-500">
+                  {errorDaftar}{' '}
+                  <button type="button" className="underline" onClick={() => fetchDatasets()}>Coba lagi</button>
+                </td></tr>
+              ) : (
+                <tr><td colSpan={7} className="py-6 text-center text-slate-400">Belum ada kategori data. Unggah file SHP pertama Anda di atas.</td></tr>
+              )
             )}
             {datasetsDitampilkan.map((d) => (
               <tr key={d.id} className={`border-b border-slate-50 last:border-0 ${terpilihSet.has(d.kode) ? 'bg-red-50/40' : ''}`}>

@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, ChevronDown, ChevronUp, CircleSlash, Database, GitBranch, Layers3, Play, Save, ShieldCheck } from 'lucide-react'
 import { api } from '../api.js'
 import { useAsync } from '../hooks.js'
-import { CHECKS, LAYER_ROLES, PARADIGMA_PATH, ROLE_BY_KEY } from '../constants.js'
+import { CHECKS, LAYER_ROLES, PARADIGMA_PATH, ROLE_BY_KEY, suggestFieldMapping, suggestLayerRoles } from '../constants.js'
 import { angka, formatBytes, pesanError } from '../util.js'
 import {
   Button, CheckCode, DatasetStatusBadge, ErrorBanner, Field, INPUT_CLASS, Notice, PageHeader, Panel, Spinner, Stat,
@@ -34,16 +34,29 @@ export default function DatasetPage() {
   const [namaOutput, setNamaOutput] = useState('cek_anomali')
   const [pakaiAccFoto, setPakaiAccFoto] = useState(false)
   const revisiAccFoto = useRef(0)
+  const roleDraftRef = useRef({}) // penanda: draft awal sudah diisi (tahan terhadap reload dataset)
 
   const d = dataset.data
 
   // Isi draft dari server hanya sekali (setelah itu draft milik pengguna, bukan data server).
+  // Layer yang belum punya role ditebak dari namanya, lalu mapping field diusulkan dari alias; nilai yang
+  // sudah tersimpan di server menang atas tebakan. Semuanya baru tersimpan saat Simpan/Validasi/Buat job.
   useEffect(() => {
     if (!d) return
-    setRoleDraft((cur) => (Object.keys(cur).length > 0 ? cur : Object.fromEntries(d.layers.map((l) => [l.id, l.role ?? '']))))
-    setMappingDraft((cur) =>
-      Object.keys(cur).length > 0 ? cur : Object.fromEntries(d.layers.map((l) => [l.id, l.field_mapping?.mapping ?? {}])),
-    )
+    if (Object.keys(roleDraftRef.current).length === 0) {
+      const tersimpan = d.layers.filter((l) => l.role).map((l) => l.role)
+      const tebakan = suggestLayerRoles(d.layers, tersimpan)
+      const role = Object.fromEntries(d.layers.map((l) => [l.id, l.role ?? tebakan[l.id] ?? '']))
+      const mapping = Object.fromEntries(
+        d.layers.map((l) => {
+          const simpan = Object.fromEntries(Object.entries(l.field_mapping?.mapping ?? {}).filter(([, v]) => v))
+          return [l.id, { ...suggestFieldMapping(role[l.id], l.fields), ...simpan }]
+        }),
+      )
+      roleDraftRef.current = role
+      setRoleDraft(role)
+      setMappingDraft(mapping)
+    }
     setNamaJob((cur) => cur || `${d.name} — pemeriksaan`)
   }, [d])
 
@@ -240,6 +253,7 @@ export default function DatasetPage() {
                       onChange={(e) => {
                         const nilai = e.target.value
                         setRoleDraft((cur) => ({ ...cur, [layer.id]: nilai }))
+                        setMappingDraft((cur) => ({ ...cur, [layer.id]: suggestFieldMapping(nilai, layer.fields) }))
                         setValidasi(null)
                       }}
                     >

@@ -6,19 +6,29 @@ import { useAsync } from '../hooks.js'
 import { formatTanggal, pesanError } from '../util.js'
 import { Badge, Button, ErrorBanner, Field, INPUT_CLASS, Notice, PageHeader, Panel, Spinner } from '../ui.jsx'
 
+// Tiap parameter punya beberapa kemungkinan path: config V2 (bagian gap/overlap/other terpisah) lebih dulu,
+// lalu config V6 lama (overlap_gap gabungan).
 const PARAMETER_KUNCI = [
-  { path: 'bidang_tidak_tepat.threshold_displacement', label: 'Ambang pergeseran ICP', hint: 'meter' },
-  { path: 'luas_su.selisih_threshold', label: 'Ambang selisih luas SU', hint: 'rasio' },
-  { path: 'administrasi.threshold_luar_batas', label: 'Ambang luar batas admin', hint: 'rasio' },
-  { path: 'non_bidang.polygon_overlap_threshold', label: 'Ambang overlap non-bidang', hint: 'rasio' },
-  { path: 'block_formation_overlap_gap.tol', label: 'Toleransi blok OG', hint: 'meter' },
-  { path: 'luas_seragam.min_block_persil', label: 'Minimum persil per blok LS', hint: 'persil' },
-  { path: 'overlap_gap.internal_gap_buffer', label: 'Buffer gap internal', hint: 'meter' },
-  { path: 'performance.max_workers', label: 'Max worker pipeline', hint: 'worker' },
+  { paths: ['bidang_tidak_tepat.threshold_displacement'], label: 'Ambang pergeseran ICP', hint: 'meter' },
+  { paths: ['luas_su.selisih_threshold'], label: 'Ambang selisih luas SU', hint: 'rasio' },
+  { paths: ['administrasi.threshold_luar_batas'], label: 'Ambang luar batas admin', hint: 'rasio' },
+  { paths: ['non_bidang.polygon_overlap_threshold'], label: 'Ambang overlap non-bidang', hint: 'rasio' },
+  { paths: ['block_formation_gap.tol', 'block_formation_overlap_gap.tol'], label: 'Toleransi blok gap', hint: 'meter' },
+  { paths: ['luas_seragam.min_block_persil'], label: 'Minimum persil per blok LS', hint: 'persil' },
+  { paths: ['gap.internal_gap_buffer', 'overlap_gap.internal_gap_buffer'], label: 'Buffer gap internal', hint: 'meter' },
+  { paths: ['performance.max_workers'], label: 'Max worker pipeline', hint: 'worker' },
 ]
 
 function bacaPath(config, path) {
   return path.split('.').reduce((cur, kunci) => (cur && typeof cur === 'object' && kunci in cur ? cur[kunci] : undefined), config)
+}
+
+function bacaPathPertama(config, paths) {
+  for (const path of paths) {
+    const nilai = bacaPath(config, path)
+    if (nilai !== undefined) return nilai
+  }
+  return undefined
 }
 
 function tampilNilai(v) {
@@ -181,10 +191,10 @@ export default function KonfigurasiPage() {
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {PARAMETER_KUNCI.map((p) => (
-                    <div key={p.path} className="flex items-baseline justify-between gap-2 rounded-md bg-white px-3 py-2 text-sm ring-1 ring-slate-100">
+                    <div key={p.label} className="flex items-baseline justify-between gap-2 rounded-md bg-white px-3 py-2 text-sm ring-1 ring-slate-100">
                       <span className="text-slate-500">{p.label}</span>
                       <strong className="text-slate-900">
-                        {tampilNilai(bacaPath(d.config, p.path))} <small className="font-normal text-slate-400">{p.hint}</small>
+                        {tampilNilai(bacaPathPertama(d.config, p.paths))} <small className="font-normal text-slate-400">{p.hint}</small>
                       </strong>
                     </div>
                   ))}
